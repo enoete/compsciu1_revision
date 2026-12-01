@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision — Topics 1 to 9 — CS Unit 1</title>
+
+<meta property="og:title" content="End-of-module Revision — Topics 1 to 9">
+<meta property="og:description" content="Find out which topics you are actually weak on in eight minutes, then drill them. Eight topics, eight drills, a 30-question Paper 1 practice and six Paper 2 tasks with mark schemes.">
+<meta property="og:site_name" content="CS Unit 1 · CFBC">
+<meta name="description" content="CAPE Computer Science Unit 1 end-of-module revision: a diagnostic that ranks your weakest topics, rapid drills for storage, logic gates, combinational circuits, flip-flops, registers, the CPU, data representation and problem solving, plus Paper 1 and Paper 2 practice.">
+<meta name="theme-color" content="#9B2235">
+<meta name="lesson:duration"   content="120 min">
+<meta name="lesson:difficulty" content="Revision">
+<meta name="lesson:objectives" content="9">
+<meta name="lesson:questions"  content="50">
+<meta name="lesson:sections"   content="5">
+<meta name="lesson:topics"     content="Storage,Logic gates,Combinational circuits,Seven-segment decoder,Flip-flops,Registers,CPU,Data representation,Problem solving">
+<meta name="lesson:activities" content="Diagnostic,Nine topic drills,Paper 1 practice,Paper 2 tasks,Exam-day checklist">
+<meta name="lesson:updated"    content="2026-12-01">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDEFF2; --board:#FFFFFF; --ink:#16202C; --ink2:#556577; --ink3:#8996A5;
+  --line:#D2D9E1; --hot:#9B2235; --amber:#F2A93B; --violet:#5A4B9C; --mint:#118D77; --red:#E04B2F; --cyan:#0E7C9B;
+  --lowbg:#DFE5EC; --code:#1B2430;
+  --shadow:0 1px 0 rgba(22,32,44,.06), 0 12px 28px -18px rgba(22,32,44,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  background-image:linear-gradient(rgba(22,32,44,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(22,32,44,.03) 1px,transparent 1px);background-size:26px 26px}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",monospace}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+button{font:inherit}
+.hide{display:none!important}
+
+nav.top{position:sticky;top:0;z-index:50;background:rgba(237,239,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 22px;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink2);font-size:.83rem;font-weight:500;padding:6px 10px;border-radius:7px}
+nav.top a:hover{background:var(--board);color:var(--ink)}
+nav.top a.home{color:var(--hot);font-weight:600}
+
+.hero{padding:42px 0 10px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--hot);font-weight:700}
+.hero h1{font-size:clamp(2rem,5.6vw,3.4rem);margin:12px 0 0}
+.hero .lede{max-width:58ch;color:var(--ink2);font-size:1.08rem;margin-top:15px}
+section{padding:46px 0 6px;scroll-margin-top:62px}
+section>.wrap>h2{font-size:clamp(1.55rem,4vw,2.1rem);margin-bottom:6px}
+.sub{color:var(--ink2);max-width:64ch;margin-bottom:22px}
+.panel{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.note{border-left:4px solid var(--violet);background:rgba(90,75,156,.06);border-radius:0 10px 10px 0;padding:13px 17px;margin:16px 0}
+.note.warn{border-left-color:var(--amber);background:#FFF6E6}
+.note.win{border-left-color:var(--mint);background:rgba(17,141,119,.07)}
+.note.real{border-left-color:var(--red);background:rgba(224,75,47,.06)}
+.note b{font-family:"Space Grotesk",sans-serif}
+.analogy{border-left:4px solid var(--amber);background:#FFF6E6;border-radius:0 10px 10px 0;padding:16px 18px;margin:0 0 20px}
+.analogy h4{font-size:1rem;margin-bottom:6px;color:#8A5B08}
+.analogy p{margin:0;font-size:.96rem;color:#5D4208}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;padding:9px 16px;font-size:.9rem;font-weight:600;cursor:pointer}
+.btn:hover{background:#0D1620}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--paper)}
+.btn.accent{background:var(--hot);border-color:var(--hot)}
+.btn.accent:hover{background:#7D1B2B}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:.94rem;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(17,141,119,.1);border-left:4px solid var(--mint)}
+.feedback.bad{background:rgba(224,75,47,.09);border-left:4px solid var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--board);border-radius:9px;padding:7px 13px;font-size:.87rem;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.tab.done{border-color:var(--mint);color:#0B5F50;background:rgba(17,141,119,.08)}
+.tab.done[aria-pressed="true"]{background:var(--mint);color:#fff}
+
+/* ---- code editor + machine ---- */
+.code{background:var(--code);border-radius:11px;padding:4px 0;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.75;overflow-x:auto}
+.code .ln{display:flex;gap:0;padding:0 12px;color:#D7DEE8}
+.code .ln .tx{white-space:pre;flex:1 1 auto}
+.code .ln .no{color:#55637A;width:2.2em;flex:0 0 auto;text-align:right;margin-right:12px;user-select:none}
+.code .ln.cur{background:rgba(242,169,59,.22)}
+.code .ln.cur .no{color:var(--amber);font-weight:700}
+.code .ln.done{opacity:.55}
+.code .kw{color:#F08FC0;font-weight:700}
+.code .st{color:#8ED99A}
+.code .nu{color:#F2A93B}
+.code .cm{color:#6B7A90;font-style:italic}
+textarea.edit{width:100%;min-height:210px;background:var(--code);color:#D7DEE8;border:1px solid #2C3A4C;border-radius:11px;
+  padding:12px 14px;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.7;resize:vertical}
+.vars{display:flex;gap:8px;flex-wrap:wrap}
+.vbox{border:1px solid var(--line);border-radius:9px;padding:7px 11px;background:var(--paper);min-width:74px}
+.vbox .vn{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--ink3)}
+.vbox .vv{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1rem}
+.vbox.changed{border-color:var(--amber);background:#FFF6E6;box-shadow:0 0 0 3px rgba(242,169,59,.2)}
+.screen{background:#0C131C;border-radius:11px;padding:12px 14px;font-family:"JetBrains Mono",monospace;font-size:.86rem;
+  color:#9BE7B0;min-height:84px;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+.screen .pr{color:#7F8EA3}
+.screen:empty::before{content:"(nothing printed yet)";color:#55637A}
+table.tt{border-collapse:collapse;width:100%;font-family:"JetBrains Mono",monospace;font-size:.82rem}
+table.tt th,table.tt td{border:1px solid var(--line);padding:5px 7px;text-align:center;white-space:nowrap}
+table.tt th{background:var(--paper);font-size:.72rem;color:var(--ink2)}
+table.tt td.l,table.tt th.l{text-align:left}
+table.tt tr.new td{background:#FFF6E6}
+table.tt td.out{font-weight:700;color:#0B5F50}
+table.tt td.ok{background:rgba(17,141,119,.14);color:#0B5F50;font-weight:700}
+table.tt td.no{background:rgba(224,75,47,.12);color:#8E2A17;font-weight:700}
+table.tt input{width:4.4em;border:1px solid var(--line);border-radius:5px;padding:3px 5px;font-family:"JetBrains Mono",monospace;font-size:.82rem;text-align:center;background:var(--board)}
+table.tt input:focus{outline:2px solid var(--hot);border-color:var(--hot)}
+.scroll{overflow-x:auto}
+.inprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inprow input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:"JetBrains Mono",monospace;font-size:.86rem;width:170px;background:var(--board);color:var(--ink)}
+
+/* ---- drag & drop sorting ---- */
+.pool{display:flex;gap:8px;flex-wrap:wrap;min-height:42px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:8px;
+  padding:7px 12px;font-size:.88rem;cursor:grab;user-select:none}
+.chip:active{cursor:grabbing}
+.chip.ok{background:rgba(17,141,119,.14);border-color:var(--mint);color:#0B5F50}
+.chip.no{background:rgba(224,75,47,.12);border-color:var(--red);color:#8E2A17}
+.chip .x{border:0;background:rgba(0,0,0,.12);color:inherit;border-radius:50%;width:18px;height:18px;font-size:.7rem;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}
+.bin{border:2px dashed var(--line);border-radius:12px;background:var(--board);padding:13px;min-height:120px}
+.bin.over{border-color:var(--hot);background:rgba(155,34,53,.06)}
+.bin h4{font-size:.95rem;margin-bottom:3px}
+.bin .hint{font-size:.76rem;color:var(--ink3);margin-bottom:10px}
+.bin .items{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ---- flowchart ---- */
+.fcwrap{display:grid;grid-template-columns:auto 1fr;gap:18px}
+@media (max-width:700px){.fcwrap{grid-template-columns:1fr}}
+.fcpal{display:flex;flex-direction:column;gap:8px}
+.fcpal button{border:1px solid var(--line);background:var(--board);border-radius:9px;padding:8px 11px;font-size:.82rem;cursor:pointer;text-align:left;display:flex;gap:9px;align-items:center}
+.fcpal button:hover{border-color:var(--hot)}
+.fcpal svg{flex:0 0 auto}
+.fccanvas{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;overflow-x:auto;min-height:220px}
+.fccanvas svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.fcslot{cursor:pointer}
+.fcslot:hover rect,.fcslot:hover polygon,.fcslot:hover ellipse{stroke:var(--hot);stroke-width:3}
+
+/* ---- steps / cards ---- */
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 38px;font-size:.95rem;color:var(--ink2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;
+  display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700}
+.steps li b{color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-left:4px solid var(--accent,var(--hot));border-radius:12px;padding:14px 16px;background:var(--board)}
+.card h4{font-size:1rem;margin-bottom:5px}
+.card p{margin:0;font-size:.9rem;color:var(--ink2)}
+.ref{display:grid;gap:7px}
+.refrow{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.refrow:last-child{border:0}
+.refrow .lv{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--hot);min-width:3.4em;font-weight:700}
+
+/* ---- test ---- */
+.qpart{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--hot);font-weight:700;letter-spacing:.04em}
+.qtext{font-family:"Space Grotesk",sans-serif;font-size:1.14rem;line-height:1.4;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--board);
+  border-radius:10px;padding:11px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--hot);background:rgba(155,34,53,.04)}
+.opt .k{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink3);flex:0 0 auto}
+.opt.right{background:rgba(17,141,119,.12);border-color:var(--mint)}
+.opt.right .k{color:#0B5F50}
+.opt.wrong{background:rgba(224,75,47,.1);border-color:var(--red)}
+.opt.wrong .k{color:#8E2A17}
+.opt:disabled{cursor:default;opacity:1}
+.expl{margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--paper);border-left:4px solid var(--violet);font-size:.93rem}
+.expl b{font-family:"Space Grotesk",sans-serif}
+.brow{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--board);font-size:.9rem}
+.brow .bar{flex:1 1 60px;height:7px;background:var(--lowbg);border-radius:999px;overflow:hidden;margin:0 10px}
+.brow .bar i{display:block;height:100%;background:var(--hot)}
+.rev{border:1px solid var(--line);border-radius:12px;background:var(--board);padding:14px 17px;margin-bottom:10px}
+.rev .qq{font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:7px}
+.rev .ln2{font-size:.9rem;color:var(--ink2)}
+footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0 56px;color:var(--ink3);font-size:.86rem}
+
+
+/* ---- revision chrome ---- */
+.qpart{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--hot);font-weight:700;letter-spacing:.04em}
+.qtext{font-family:"Space Grotesk",sans-serif;font-size:1.14rem;line-height:1.4;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--board);
+  border-radius:10px;padding:11px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--hot);background:rgba(155,34,53,.04)}
+.opt .k{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink3);flex:0 0 auto}
+.opt.right{background:rgba(17,141,119,.12);border-color:var(--mint)}
+.opt.right .k{color:#0B5F50}
+.opt.wrong{background:rgba(224,75,47,.1);border-color:var(--red)}
+.opt.wrong .k{color:#8E2A17}
+.opt:disabled{cursor:default;opacity:1}
+.expl{margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--paper);border-left:4px solid var(--violet);font-size:.93rem}
+.rev{border:1px solid var(--line);border-radius:12px;background:var(--board);padding:14px 17px;margin-bottom:10px}
+.rev .qq{font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:7px}
+.rev .ln2{font-size:.9rem;color:var(--ink2)}
+.marks{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--hot);font-weight:700;flex:0 0 auto}
+
+/* readiness map */
+.map{display:grid;gap:9px}
+.maprow{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--board)}
+.maprow .nm{flex:1 1 150px;font-weight:600;font-size:.94rem}
+.maprow .bar{flex:1 1 90px;height:9px;background:var(--lowbg);border-radius:999px;overflow:hidden;min-width:70px}
+.maprow .bar i{display:block;height:100%}
+.maprow .sc{font-family:"JetBrains Mono",monospace;font-size:.82rem;min-width:3.2em;text-align:right}
+.maprow .vd{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.vd.ok{background:rgba(17,141,119,.14);color:#0B5F50}
+.vd.mid{background:#FFF1D6;color:#8A5B08}
+.vd.bad{background:rgba(224,75,47,.12);color:#8E2A17}
+.maprow a{font-size:.8rem;color:var(--hot);font-weight:600;white-space:nowrap}
+.rank{counter-reset:r;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.rank li{display:flex;gap:11px;align-items:baseline;font-size:.96rem}
+.rank li::before{counter-increment:r;content:counter(r);font-family:"JetBrains Mono",monospace;font-weight:700;
+  color:#fff;background:var(--hot);border-radius:6px;padding:2px 8px;font-size:.76rem;flex:0 0 auto}
+
+/* drills */
+.drill{border:1px solid var(--line);border-radius:14px;background:var(--board);padding:18px 20px;margin-top:16px}
+.drill h4{font-size:1rem;margin-bottom:4px}
+.bigq{font-family:"Space Grotesk",sans-serif;font-size:1.3rem;line-height:1.35;margin:14px 0 4px}
+.bigq .mono{font-size:1.12rem}
+.pickrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.pick{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 18px;
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink)}
+.pick:hover:not(:disabled){border-color:var(--hot);background:rgba(155,34,53,.05)}
+.pick.right{background:rgba(17,141,119,.14);border-color:var(--mint);color:#0B5F50}
+.pick.wrong{background:rgba(224,75,47,.1);border-color:var(--red);color:#8E2A17}
+.streak{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--ink2)}
+.streak b{color:var(--hot)}
+.bits{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.bit{width:50px;height:54px;border:2px solid var(--ink);border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:#fff;font-family:"JetBrains Mono",monospace}
+.bit .v{font-size:1.4rem;font-weight:700;line-height:1}
+.bit .lb{font-size:.6rem;color:var(--ink3)}
+.bit.on{background:rgba(155,34,53,.1);border-color:var(--hot)}
+.bit.moved{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.queue{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.qb{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:.86rem;background:var(--paper)}
+.qb.next{border-color:var(--hot);background:rgba(155,34,53,.1);font-weight:700}
+.qb.used{opacity:.32}
+.slots{display:grid;gap:8px;margin-top:12px}
+.slot{display:flex;gap:11px;align-items:center;border:1px dashed var(--hot);border-radius:10px;padding:10px 13px;
+  min-height:46px;background:rgba(155,34,53,.03);font-size:.92rem}
+.slot .nu{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--hot);flex:0 0 auto}
+.slot.filled{border-style:solid;border-color:var(--line);background:var(--paper)}
+.slot.ok{border-color:var(--mint);background:rgba(17,141,119,.08)}
+.slot.no{border-color:var(--red);background:rgba(224,75,47,.07)}
+.slot .txt{flex:1 1 auto}
+.slot .x{border:0;background:transparent;cursor:pointer;color:var(--ink3);font-size:.86rem;padding:2px 5px}
+.fact{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.fact:last-child{border:0}
+.fact .d{color:var(--hot);font-weight:700;flex:0 0 auto;font-family:"JetBrains Mono",monospace;font-size:.8rem;margin-top:3px}
+.angle{border:1px solid var(--line);border-radius:12px;padding:14px 17px;background:var(--paper)}
+.angle h5{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.05em;color:var(--hot);margin-bottom:7px}
+.angle p{margin:0;font-size:.92rem;color:var(--ink2)}
+details.run{border:1px solid var(--line);border-radius:12px;background:var(--board);padding:0;margin-bottom:16px;overflow:hidden}
+details.run>summary{cursor:pointer;padding:13px 18px;font-family:"Space Grotesk",sans-serif;font-weight:600;list-style:none;display:flex;gap:9px;align-items:center}
+details.run>summary::-webkit-details-marker{display:none}
+details.run>summary::before{content:"\25b8";color:var(--hot);font-size:.8rem;transition:transform .15s}
+details.run[open]>summary::before{transform:rotate(90deg)}
+details.run .body{padding:0 18px 18px}
+@media print{nav.top,.btnrow,footer,.noprint{display:none!important}body{background:#fff;font-size:11pt}
+  .panel,.drill,details.run{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="home" href="https://enoete.github.io/compsciu1_hub/">&larr; Unit 1 hub</a>
+  <a href="#feeler">Where am I?</a>
+  <a href="#revise">Revise</a>
+  <a href="#paper1">Paper 1</a>
+  <a href="#paper2">Paper 2</a>
+  <a href="#examday">Exam day</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CS UNIT 1 &middot; TOPIC 8 &middot; END-OF-MODULE REVISION &middot; TOPICS 1–9</div>
+  <h1>You have a week. Let us find out what to spend it on.</h1>
+  <p class="lede">Revising by starting at topic 1 and reading forward is the worst possible use of today — you will
+  spend the most time on the material you already know, because it is the most comfortable. So start with the eight
+  minutes below instead. It tells you, with evidence, which topics are actually shaky, and in what order to attack them.</p>
+  <div class="two" style="gap:14px;margin-top:22px">
+    <div class="angle"><h5>PAPER 1</h5><p>Multiple choice and short answers across every topic. Breadth, speed and
+    precision — you cannot afford a topic you skipped. The drill in the <b>Paper 1</b> section is built like it.</p></div>
+    <div class="angle"><h5>PAPER 2</h5><p>Hands-on and practical: draw it, build it, trace it, calculate it. Fewer
+    questions, more marks each, and most of the marks are in the working. The <b>Paper 2</b> section has six tasks
+    with full mark schemes.</p></div>
+  </div>
+  <div class="btnrow"><button class="btn accent" id="goFeeler">Start the eight-minute check</button>
+    <button class="btn ghost" id="goRevise">Skip it, I know my weak spots</button></div>
+</div></header>
+
+<!-- ============================ THE FEELER ============================ -->
+<section id="feeler"><div class="wrap">
+  <h2>Where am I, actually?</h2>
+  <p class="sub">Eighteen questions, two from every topic. No explanations while you work &mdash; this is a measurement,
+  not a lesson. At the end you get a ranked list of what to fix first.</p>
+
+  <div class="note warn"><b>Answer honestly, and do not look anything up.</b> A diagnostic you cheat on gives you a
+  revision plan for somebody else. If you do not know, press <b>No idea</b> &mdash; that is a real answer and it is
+  more useful to you than a lucky guess.</div>
+
+  <div id="fIntro" class="panel">
+    <h3 style="margin-bottom:10px">What it covers</h3>
+    <div class="scroll"><table class="tt" style="min-width:420px"><thead><tr><th class="l">Topic</th><th>Questions</th></tr></thead>
+      <tbody id="fCover"></tbody></table></div>
+    <p style="font-size:.9rem;color:var(--ink3);margin-top:14px">Nothing is saved or sent. Your score exists only on
+    this screen until you close the tab.</p>
+    <div class="btnrow"><button class="btn accent" id="fStart">Begin</button></div>
+  </div>
+
+  <div id="fRun" class="hide">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <span class="mono" id="fPos"></span>
+      <div style="flex:1 1 180px;height:9px;background:var(--lowbg);border-radius:999px;overflow:hidden;min-width:140px">
+        <i id="fMeter" style="display:block;height:100%;background:var(--hot);width:0;transition:width .3s"></i></div>
+    </div>
+    <div class="panel" id="fCard" style="margin-bottom:0"></div>
+  </div>
+
+  <div id="fDone" class="hide">
+    <div class="panel">
+      <h3 style="margin-bottom:4px">Your readiness map</h3>
+      <p style="font-size:.93rem;color:var(--ink2)">Two questions per topic is a rough instrument, not a verdict.
+      Treat a red bar as &ldquo;go and check this today&rdquo;, not as &ldquo;you have failed&rdquo;.</p>
+      <div class="map" id="fMap" style="margin-top:16px"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:10px">Today, in this order</h3>
+      <ol class="rank" id="fRank"></ol>
+      <div class="feedback show good" style="margin-top:16px" id="fAdvice"></div>
+      <div class="btnrow">
+        <button class="btn accent" id="fGo">Take me to the first one</button>
+        <button class="btn ghost" id="fReview">Show me what I got wrong</button>
+        <button class="btn ghost" id="fAgain">Run it again</button>
+      </div>
+    </div>
+    <div id="fReviewBox"></div>
+  </div>
+</div></section>
+
+<!-- ============================ REVISE ============================ -->
+<section id="revise"><div class="wrap">
+  <h2>Topic drills</h2>
+  <p class="sub">Nine topics. Each one is the shortest honest summary plus a drill that makes you produce the answer
+  rather than nod at it. Work through them in the order your map gave you, not in number order.</p>
+
+  <div class="tabs" id="rSel" style="margin-bottom:4px"></div>
+  <div id="rBody"></div>
+</div></section>
+
+<!-- ============================ PAPER 1 ============================ -->
+<section id="paper1"><div class="wrap">
+  <h2>Paper 1 practice</h2>
+  <p class="sub">Thirty-two questions, every topic mixed together the way a real paper mixes them. Each answer is explained
+  as soon as you give it, and the breakdown at the end is by topic so you can see whether the drills worked.</p>
+
+  <div class="note real"><b>Mixed is the point.</b> Revising one topic at a time makes every question easy, because you
+  already know which chapter the answer is in. A real paper never tells you that, and recognising <em>which</em> topic a
+  question belongs to is itself a skill. If you got 90% on the topic drills and 60% here, that gap is what you are
+  really revising.</div>
+
+  <div id="p1Intro" class="panel">
+    <h3 style="margin-bottom:10px">Before you start</h3>
+    <ul style="color:var(--ink2);font-size:.96rem;margin:0;padding-left:20px">
+      <li>Paper, pen and no calculator &mdash; several questions need working out on paper.</li>
+      <li>About 35 minutes if you take it seriously. Do not look things up mid-paper.</li>
+      <li>Thirty-two questions across every topic, in mixed order.</li>
+    </ul>
+    <div class="btnrow"><button class="btn accent" id="p1Start">Start Paper 1 practice</button></div>
+  </div>
+
+  <div id="p1Run" class="hide">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <span class="mono" id="p1Pos"></span>
+      <div style="flex:1 1 180px;height:9px;background:var(--lowbg);border-radius:999px;overflow:hidden;min-width:140px">
+        <i id="p1Meter" style="display:block;height:100%;background:var(--hot);width:0;transition:width .3s"></i></div>
+      <span class="mono" id="p1Score"></span>
+    </div>
+    <div class="panel" id="p1Card" style="margin-bottom:0"></div>
+    <div class="btnrow"><button class="btn ghost" id="p1Quit">End early</button></div>
+  </div>
+
+  <div id="p1Done" class="hide">
+    <div class="panel" style="text-align:center;padding:32px 22px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:4.2rem;font-weight:700;line-height:1" id="p1Final"></div>
+      <div class="mono" style="font-size:1.1rem;color:var(--ink2)" id="p1Grade"></div>
+      <p style="max-width:46ch;margin:16px auto 0;color:var(--ink2)" id="p1Msg"></p>
+      <div class="map" style="max-width:580px;margin:24px auto 0;text-align:left" id="p1Break"></div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn accent" id="p1Retry">Retry only what I missed</button>
+        <button class="btn ghost" id="p1All">Start over</button>
+        <button class="btn ghost" id="p1Rev">Review every question</button>
+      </div>
+    </div>
+    <div id="p1RevBox"></div>
+  </div>
+</div></section>
+
+<!-- ============================ PAPER 2 ============================ -->
+<section id="paper2"><div class="wrap">
+  <h2>Paper 2 tasks</h2>
+  <p class="sub">Six practical tasks, 60 marks, done on paper. This is where the marks are won and lost, because most
+  of them are for the working rather than the answer.</p>
+
+  <div class="note warn"><b>Do not press the answer buttons first.</b> Attempt each task properly on paper, then reveal
+  the mark scheme and mark yourself line by line. Reading a model answer you have not attempted feels like learning and
+  is not.</div>
+
+  <div id="p2Body"></div>
+</div></section>
+
+<!-- ============================ EXAM DAY ============================ -->
+<section id="examday"><div class="wrap">
+  <h2>Exam day</h2>
+  <p class="sub">The marks that get thrown away every single year, across every topic. None of these are about
+  knowing more — they are about not giving marks back.</p>
+
+  <div class="panel">
+    <h3 style="margin-bottom:10px">The ten most expensive habits</h3>
+    <div id="eHab"></div>
+  </div>
+
+  <div class="two">
+    <div class="panel"><h3 style="margin-bottom:10px">Bring</h3>
+      <ul style="color:var(--ink2);font-size:.95rem;margin:0;padding-left:20px">
+        <li>A ruler. Flowcharts and logic diagrams drawn freehand lose presentation marks and cause misreads.</li>
+        <li>A pencil and an eraser for diagrams, pen for everything else.</li>
+        <li>Your own calculator if the paper allows one, already working.</li>
+        <li>A watch, or a plan for how long each section gets.</li>
+      </ul></div>
+    <div class="panel"><h3 style="margin-bottom:10px">In the first two minutes</h3>
+      <ul style="color:var(--ink2);font-size:.95rem;margin:0;padding-left:20px">
+        <li>Read the mark allocations before you read the questions. A [2] wants two things; a [6] wants six.</li>
+        <li>Find the long-answer questions and decide their order. Do your strongest one first.</li>
+        <li>Note which questions need a diagram so you can plan the space.</li>
+      </ul></div>
+  </div>
+
+  <div class="note win"><b>If you only do one thing tonight.</b> Take the two topics at the top of your readiness map,
+  open their lesson pages, and redo the unit test at the bottom of each. Not read — redo. Retrieval is worth several
+  times its own weight in re-reading, and you have the evidence from this morning about which two to pick.</div>
+</div></section>
+
+<footer><div class="wrap">
+  Computer Science Unit 1 &middot; Clarence Fitzroy Bryant College &middot; End-of-module revision, topics 1–9.
+  Nothing on this page is saved, scored or sent anywhere.
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+var rnd=function(n){return Math.floor(Math.random()*n);};
+var pick=function(a){return a[rnd(a.length)];};
+function jump(id){var e=document.getElementById(id);if(e&&e.scrollIntoView)try{e.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){e.scrollIntoView();}}
+
+/* --- syntax highlighting for pseudocode snippets (shared with Topic 9) --- */
+var KWRE=/\b(DECLARE|READ|INPUT|WRITE|PRINT|OUTPUT|DISPLAY|IF|THEN|ELSE|ENDIF|END IF|WHILE|DO|ENDWHILE|END WHILE|FOR|TO|STEP|ENDFOR|NEXT|REPEAT|UNTIL|CASE|OF|OTHERWISE|ENDCASE|STOP|START|BEGIN|END|MOD|DIV|AND|OR|NOT|TRUE|FALSE|INTEGER|REAL|STRING|CHAR|BOOLEAN)\b/g;
+function hl(line){
+  var s=esc(line),out='',rest=s,m;
+  var ci=rest.indexOf('//');
+  var cm='';
+  if(ci>=0&&(rest.slice(0,ci).split('"').length%2)===1){cm=rest.slice(ci);rest=rest.slice(0,ci);}
+  var parts=rest.split(/(&quot;[^&]*?&quot;|"[^"]*")/g);
+  for(var i=0;i<parts.length;i++){
+    if(i%2===1){out+='<span class="st">'+parts[i]+'</span>';continue;}
+    out+=parts[i].replace(KWRE,'<span class="kw">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="nu">$1</span>');
+  }
+  if(cm)out+='<span class="cm">'+cm+'</span>';
+  return out;
+}
+function codeHTML(src,cur,doneTo){
+  var ls=String(src).replace(/\r/g,'').split('\n'),h='';
+  for(var i=0;i<ls.length;i++){
+    var cls='ln'+(i===cur?' cur':'')+(doneTo!=null&&i<doneTo&&i!==cur?' done':'');
+    h+='<div class="'+cls+'"><span class="no">'+(i+1)+'</span><span class="tx">'+(hl(ls[i])||' ')+'</span></div>';
+  }
+  return h;
+}
+
+/* --- tabs, feedback, drag-and-drop sorter, flowchart renderer (shared) --- */
+function tabs(host,labels,onPick,startAt){
+  host.innerHTML='';
+  labels.forEach(function(L,i){
+    var b=document.createElement('button');
+    b.className='tab';b.type='button';b.textContent=L;
+    b.setAttribute('aria-pressed',String(i===(startAt||0)));
+    b.addEventListener('click',function(){
+      $$('.tab',host).forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');onPick(i);});
+    host.appendChild(b);
+  });
+  onPick(startAt||0);
+}
+function markTabDone(host,i){var t=$$('.tab',host)[i];if(t)t.classList.add('done');}
+function say(el,html,good){
+  el.className='feedback show '+(good?'good':'bad');
+  el.innerHTML=html;
+}
+
+/* drag-and-drop sorter: works with a mouse, a finger, or a keyboard tap */
+function Sorter(cfg){
+  var self=this;
+  this.cfg=cfg;this.place=cfg.items.map(function(){return null;});
+  this.picked=null;this.locked=false;
+  cfg.bins.innerHTML=cfg.binDefs.map(function(b){
+    return '<div class="bin" data-bin="'+b.id+'"><h4>'+esc(b.title)+'</h4>'+
+           '<div class="hint">'+esc(b.hint||'')+'</div><div class="items"></div></div>';
+  }).join('');
+  $$('.bin',cfg.bins).forEach(function(bin){
+    bin.addEventListener('dragover',function(e){e.preventDefault();bin.classList.add('over');});
+    bin.addEventListener('dragleave',function(){bin.classList.remove('over');});
+    bin.addEventListener('drop',function(e){
+      e.preventDefault();bin.classList.remove('over');
+      var id=e.dataTransfer.getData('text/plain');
+      if(id!=='')self.move(parseInt(id,10),bin.getAttribute('data-bin'));});
+    bin.addEventListener('click',function(){
+      if(self.picked!==null){self.move(self.picked,bin.getAttribute('data-bin'));self.picked=null;}});
+  });
+  this.render();
+}
+Sorter.prototype.move=function(i,bin){if(this.locked)return;this.place[i]=bin;this.render();};
+Sorter.prototype.reset=function(){this.place=this.place.map(function(){return null;});this.locked=false;this.picked=null;
+  if(this.cfg.fb)this.cfg.fb.className='feedback';this.render();};
+Sorter.prototype.chip=function(i,inBin){
+  var self=this,c=this.cfg.items[i];
+  var el=document.createElement('span');
+  el.className='chip';el.setAttribute('draggable','true');el.dataset.i=i;
+  el.innerHTML=esc(c.t)+(inBin?' <button class="x" type="button" aria-label="put back">✕</button>':'');
+  if(this.picked===i)el.style.boxShadow='0 0 0 3px rgba(155,34,53,.35)';
+  el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move';});
+  el.addEventListener('click',function(e){
+    if(self.locked)return;
+    if(e.target.classList.contains('x')){e.stopPropagation();self.move(i,null);return;}
+    /* if another chip is already picked, a click on a chip sitting in a bin must
+       fall through to the bin so the picked chip lands there */
+    if(inBin&&self.picked!==null&&self.picked!==i)return;
+    self.picked=(self.picked===i?null:i);self.render();});
+  return el;
+};
+Sorter.prototype.render=function(){
+  var self=this,cfg=this.cfg;
+  cfg.pool.innerHTML='';
+  $$('.bin .items',cfg.bins).forEach(function(d){d.innerHTML='';});
+  this.place.forEach(function(b,i){
+    var el=self.chip(i,!!b);
+    if(b===null)cfg.pool.appendChild(el);
+    else{var box=$('.bin[data-bin="'+b+'"] .items',cfg.bins);if(box)box.appendChild(el);else cfg.pool.appendChild(el);}
+  });
+  if(!cfg.pool.children.length)cfg.pool.innerHTML='<span style="color:var(--ink3);font-size:.86rem">All placed — press Check.</span>';
+};
+Sorter.prototype.check=function(){
+  var self=this,cfg=this.cfg,right=0,left=0,wrong=[];
+  this.place.forEach(function(b,i){
+    if(b===null){left++;return;}
+    if(b===cfg.items[i].b)right++;else wrong.push(i);
+  });
+  $$('.chip',cfg.bins).forEach(function(el){
+    var i=parseInt(el.dataset.i,10);
+    el.classList.add(self.place[i]===cfg.items[i].b?'ok':'no');
+  });
+  if(left){say(cfg.fb,'<b>'+left+' still in the pool.</b> Place every one, then check.',false);return false;}
+  if(!wrong.length){
+    this.locked=true;
+    say(cfg.fb,'<b>All '+right+' correct.</b> '+(cfg.win||''),true);return true;}
+  say(cfg.fb,'<b>'+right+' right, '+wrong.length+' in the wrong bin.</b><ul style="margin:8px 0 0;padding-left:20px">'+
+    wrong.map(function(i){return '<li><b>'+esc(cfg.items[i].t)+'</b> — '+cfg.items[i].why+'</li>';}).join('')+
+    '</ul>',false);
+  return false;
+};
+var BW=186,BH=44,DW=206,DH=68,GAP=30,OFF=152;
+function wrapTxt(s,n){
+  var w=String(s).split(' '),ls=[],c='';
+  w.forEach(function(x){ if((c+' '+x).trim().length>n){ls.push(c.trim());c=x;} else c+=' '+x; });
+  if(c.trim())ls.push(c.trim());
+  return ls.slice(0,2);
+}
+function txtEl(cx,cy,label,col){
+  var ls=wrapTxt(label,24),i,h='';
+  var y0=cy-(ls.length-1)*7;
+  for(i=0;i<ls.length;i++)
+    h+='<text x="'+cx+'" y="'+(y0+i*14+4.5)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="'+(col||'#16202C')+'">'+esc(ls[i])+'</text>';
+  return h;
+}
+function shapeEl(t,cx,y,label,sel){
+  var w=(t==='dec')?DW:BW,h=(t==='dec')?DH:BH,x=cx-w/2,s='',st='#16202C',fl='#fff';
+  var mid=y+h/2;
+  if(t==='term'){fl='#F5E6F0';s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="21" fill="'+fl+'" stroke="'+st+'" stroke-width="2"/>';}
+  else if(t==='io'){fl='#E7F3FF';s='<polygon points="'+(x+16)+','+y+' '+(x+w)+','+y+' '+(x+w-16)+','+(y+h)+' '+x+','+(y+h)+'" fill="'+fl+'" stroke="'+st+'" stroke-width="2"/>';}
+  else if(t==='proc'){fl='#FFF6E6';s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fl+'" stroke="'+st+'" stroke-width="2"/>';}
+  else if(t==='dec'){fl='#EAF7F2';s='<polygon points="'+cx+','+y+' '+(x+w)+','+mid+' '+cx+','+(y+h)+' '+x+','+mid+'" fill="'+fl+'" stroke="'+st+'" stroke-width="2"/>';}
+  else if(t==='sub'){fl='#F0EEF8';s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fl+'" stroke="'+st+'" stroke-width="2"/>'+
+      '<line x1="'+(x+10)+'" y1="'+y+'" x2="'+(x+10)+'" y2="'+(y+h)+'" stroke="'+st+'" stroke-width="2"/>'+
+      '<line x1="'+(x+w-10)+'" y1="'+y+'" x2="'+(x+w-10)+'" y2="'+(y+h)+'" stroke="'+st+'" stroke-width="2"/>';}
+  else s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#fff" stroke="#9B2235" stroke-width="2" stroke-dasharray="6 5"/>';
+  if(sel)s+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="'+(w+10)+'" height="'+(h+10)+'" rx="10" fill="none" stroke="#9B2235" stroke-width="2.5"/>';
+  return s+txtEl(cx,mid,label,t==='slot'?'#9B2235':'#16202C');
+}
+function arrow(pts){
+  return '<polyline points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+
+    '" fill="none" stroke="#16202C" stroke-width="2" marker-end="url(#fcarrow)"/>';
+}
+function plainLine(pts){
+  return '<polyline points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="none" stroke="#16202C" stroke-width="2"/>';
+}
+function lbl(x,y,t){return '<text x="'+x+'" y="'+y+'" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#9B2235">'+esc(t)+'</text>';}
+
+function layoutSeq(nodes,cx,y,acc,ctx){
+  nodes.forEach(function(n,ix){
+    var last=(ix===nodes.length-1);
+    if(n.t==='dec'&&(n.yes||n.no)){
+      acc.push(shapeEl('dec',cx,y,n.x,n.id!=null&&ctx.sel===n.id));
+      if(n.id!=null)acc.push('<rect class="hit" data-id="'+n.id+'" x="'+(cx-DW/2)+'" y="'+y+'" width="'+DW+'" height="'+DH+'" fill="transparent" style="cursor:pointer"/>');
+      var mid=y+DH/2,topY=y+DH+GAP;
+      /* an empty branch gets a plain line, not an arrowhead pointing at nothing */
+      var noEmpty=!(n.no&&n.no.length),yesEmpty=!(n.yes&&n.yes.length);
+      acc.push((noEmpty?plainLine:arrow)([[cx-DW/2,mid],[cx-OFF,mid],[cx-OFF,topY]]));
+      acc.push(lbl(cx-DW/2-30,mid-8,'NO'));
+      acc.push((yesEmpty?plainLine:arrow)([[cx+DW/2,mid],[cx+OFF,mid],[cx+OFF,topY]]));
+      acc.push(lbl(cx+DW/2+8,mid-8,'YES'));
+      var ly=layoutSeq(n.no||[],cx-OFF,topY,acc,ctx);
+      var ry=layoutSeq(n.yes||[],cx+OFF,topY,acc,ctx);
+      var merge=Math.max(ly,ry)+GAP;
+      acc.push(plainLine([[cx-OFF,ly],[cx-OFF,merge],[cx,merge]]));
+      acc.push(plainLine([[cx+OFF,ry],[cx+OFF,merge],[cx,merge]]));
+      ctx.maxX=Math.max(ctx.maxX,cx+OFF+BW/2+46);
+      ctx.minX=Math.min(ctx.minX,cx-OFF-BW/2-30);
+      y=merge;
+      if(!last){acc.push(arrow([[cx,y],[cx,y+GAP]]));y+=GAP;}
+      return;
+    }
+    if(n.t==='while'){
+      var dy=y;
+      acc.push(shapeEl('dec',cx,dy,n.x,n.id!=null&&ctx.sel===n.id));
+      if(n.id!=null)acc.push('<rect class="hit" data-id="'+n.id+'" x="'+(cx-DW/2)+'" y="'+dy+'" width="'+DW+'" height="'+DH+'" fill="transparent" style="cursor:pointer"/>');
+      var dmid=dy+DH/2,bodyTop=dy+DH+GAP;
+      acc.push(arrow([[cx,dy+DH],[cx,bodyTop]]));
+      acc.push(lbl(cx+8,dy+DH+19,'YES'));
+      var by=layoutSeq(n.body||[],cx,bodyTop,acc,ctx);
+      /* route the loop-back and the exit outside whatever the body turned out to be */
+      var back=Math.min(cx-BW/2-44,ctx.minX-34),ex=Math.max(cx+DW/2+54,ctx.maxX+34);
+      acc.push(arrow([[cx,by],[cx,by+24],[back,by+24],[back,dy-22],[cx,dy-22],[cx,dy]]));
+      acc.push(plainLine([[cx+DW/2,dmid],[ex,dmid],[ex,by+62],[cx,by+62]]));
+      acc.push(lbl(cx+DW/2+8,dmid-8,'NO'));
+      ctx.maxX=Math.max(ctx.maxX,ex+40);ctx.minX=Math.min(ctx.minX,back-24);
+      y=by+62;
+      if(!last){acc.push(arrow([[cx,y],[cx,y+GAP]]));y+=GAP;}
+      return;
+    }
+    var t=n.t,label=n.x,f;
+    if(n.t==='slot'){
+      f=ctx.fill&&ctx.fill[n.id];
+      if(f){t=f.t;label=f.x;}
+      else if(ctx.pick&&ctx.pick[n.id])t=ctx.pick[n.id];
+      else t='slot';
+    }
+    acc.push(shapeEl(t,cx,y,label,n.id!=null&&ctx.sel===n.id));
+    if(n.id!=null)acc.push('<rect class="hit" data-id="'+n.id+'" x="'+(cx-BW/2)+'" y="'+y+'" width="'+BW+'" height="'+BH+'" fill="transparent" style="cursor:pointer"/>');
+    ctx.maxX=Math.max(ctx.maxX,cx+BW/2+24);ctx.minX=Math.min(ctx.minX,cx-BW/2-24);
+    y+=BH;
+    if(!last){acc.push(arrow([[cx,y],[cx,y+GAP]]));y+=GAP;}
+  });
+  return y;
+}
+function fcSVG(nodes,pick,sel,fill){
+  var cx=300,acc=[],ctx={pick:pick||{},fill:fill||{},sel:sel,maxX:cx+BW/2+20,minX:cx-BW/2-20,next:true};
+  var endY=layoutSeq(nodes,cx,22,acc,ctx);
+  var w=Math.max(ctx.maxX-ctx.minX+40,460),x0=ctx.minX-20;
+  return '<svg viewBox="'+x0+' 0 '+w+' '+(endY+10)+'" width="'+Math.min(w,620)+'" role="img">'+
+    '<defs><marker id="fcarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'+
+    '<path d="M0,0 L10,5 L0,10 z" fill="#16202C"/></marker></defs>'+acc.join('')+'</svg>';
+}
+
+
+
+/* ==================================================================
+   TOPIC REGISTRY  — one entry per teaching topic on the hub
+   ================================================================== */
+var TOPICS=[
+ {k:'t1',tab:'1 · Storage',title:'Storage Devices & Media',url:'https://enoete.github.io/compsciu1_1/'},
+ {k:'t2',tab:'2 · Logic gates',title:'Logic Gates & Truth Tables',url:'https://enoete.github.io/compsciu1_2/'},
+ {k:'t3',tab:'3 · Circuits',title:'Building Circuits That Do Things',url:'https://enoete.github.io/compsciu1_3/'},
+ {k:'t3b',tab:'3b · Seven-segment',title:'Lab: Build the Microwave Clock',url:'https://enoete.github.io/compsciu1_3b/'},
+ {k:'t4',tab:'4 · Flip-flops',title:'Circuits That Remember',url:'https://enoete.github.io/compsciu1_4/'},
+ {k:'t5',tab:'5 · Registers',title:'Registers and Counters',url:'https://enoete.github.io/compsciu1_5/'},
+ {k:'t6',tab:'6 · The CPU',title:'Inside the CPU',url:'https://enoete.github.io/cfbcompsciu2_6/'},
+ {k:'t7',tab:'7 · Data rep',title:'Data Representation',url:'https://enoete.github.io/compsciu1_7/'},
+ {k:'t9',tab:'9 · Problem solving',title:'Problem Solving with Computers',url:'https://enoete.github.io/compsciu1_9/'}
+];
+var TMAP={};TOPICS.forEach(function(t,i){TMAP[t.k]=t;t.ix=i;});
+
+/* ==================================================================
+   THE FEELER — 16 questions, two per topic
+   ================================================================== */
+/* Option order is shuffled at render time so that the correct answer is not
+   always in the same place. Options that only make sense last ("all of them",
+   "none of them", "there is no difference") are pinned to the end. */
+var PINLAST=/^(all |none |they all |there is no |it never |it has no |neither\b|no\b)/i;
+function shuffleOpts(q){
+  var idx=q.o.map(function(_,i){return i;}),i,j,t;
+  var tail=idx.filter(function(k){return PINLAST.test(q.o[k]);});
+  var head=idx.filter(function(k){return !PINLAST.test(q.o[k]);});
+  for(i=head.length-1;i>0;i--){j=rnd(i+1);t=head[i];head[i]=head[j];head[j]=t;}
+  var ord=head.concat(tail);
+  return {ord:ord,o:ord.map(function(k){return q.o[k];}),a:ord.indexOf(q.a)};
+}
+
+var NOIDEA='No idea — I need to go back to this';
+var FEEL=[
+ {t:'t1',q:'Which of these loses everything it is holding the moment the power goes off?',
+  o:['RAM','ROM','A flash drive','A hard disk'],a:0,
+  e:'RAM and cache are <b>volatile</b>. ROM, flash, magnetic disk, optical disc and tape all keep their contents with the power off.'},
+ {t:'t1',q:'A CD is an example of which access method?',
+  o:['Serial access','Direct access','Random access','It has no access method'],a:1,
+  e:'Direct — the head jumps to roughly the right track and then searches a little. Tape is serial; RAM is random. A hard disk is direct too, not random, however often people say otherwise.'},
+ {t:'t2',q:'A NAND gate outputs 0 in exactly one situation. Which?',
+  o:['When both inputs are 0','When both inputs are 1','When the inputs are different','It never outputs 0'],a:1,
+  e:'NAND is NOT-AND, so it is the exact opposite of AND: the only 0 is the row where every input is 1.'},
+ {t:'t2',q:'Which gate outputs 1 only when its two inputs are different?',
+  o:['OR','NOR','XOR','XNOR'],a:2,
+  e:'XOR — exclusive OR. XNOR is its opposite and outputs 1 when the inputs are the <em>same</em>.'},
+ {t:'t3',q:'A multiplexer has 8 data inputs. How many select lines does it need?',
+  o:['2','3','4','8'],a:1,
+  e:'2³ = 8, so three select lines. The rule is 2ⁿ data inputs need n select lines — and it runs the other way for a decoder.'},
+ {t:'t3',q:'The SUM output of a half adder is produced by which single gate?',
+  o:['AND','OR','XOR','NAND'],a:2,
+  e:'SUM = A ⊕ B and CARRY = A · B. Two gates, one half adder. Memorise those two lines — they come up every year.'},
+ {t:'t3b',q:'On a seven-segment display, which bars does the digit <b>1</b> light?',
+  o:['a and b','b and c','c and d','f and g'],a:1,
+  e:'Just <b>b and c</b> — the two bars on the right-hand side. It is the digit that lights the fewest, which is why row 1 of the lab grid has five dots in it.'},
+ {t:'t3b',q:'In the microwave-clock lab, a <b>dot</b> in the grid means:',
+  o:['This number lights this bar','This number turns this bar off','This bar is broken','This bar needs an extra gate'],a:1,
+  e:'A dot means <b>this number turns this bar OFF</b>, and a NOR gate’s pins are the dots in its column. Getting this backwards is what made the lab confusing the first time round.'},
+ {t:'t4',q:'What is the real difference between a latch and a flip-flop?',
+  o:['A latch is level-triggered, a flip-flop is edge-triggered','A flip-flop stores more bits','A latch needs no power','There is no difference'],a:0,
+  e:'A latch follows its input the whole time the enable is high. A flip-flop changes only at the instant of a clock edge. Master-slave is how that edge behaviour gets built.'},
+ {t:'t4',q:'A JK flip-flop has J = 1 and K = 1 when the clock edge arrives. What happens to Q?',
+  o:['It is set to 1','It is reset to 0','It toggles to the opposite of what it was','The output becomes invalid'],a:2,
+  e:'J=K=1 toggles. That is the whole reason JK exists — it turns the SR latch’s one forbidden combination into something useful.'},
+ {t:'t5',q:'A SIPO shift register takes data in and gives it out how?',
+  o:['One bit at a time in, one bit at a time out','One bit at a time in, all bits out at once','All bits in at once, one bit at a time out','All bits in at once, all bits out at once'],a:1,
+  e:'Serial In, Parallel Out. The name is the answer — read the four letters and you never have to remember the behaviour separately.'},
+ {t:'t5',q:'Which register holds the address of the next instruction to be fetched?',
+  o:['The accumulator','The instruction register','The program counter','The memory data register'],a:2,
+  e:'The program counter. It is incremented during the fetch stage, and a jump instruction works by overwriting it.'},
+ {t:'t6',q:'Which of the three buses carries information in both directions?',
+  o:['The address bus','The data bus','The control bus','All three'],a:1,
+  e:'The data bus is bidirectional — data goes to memory on a write and comes back on a read. The address bus is one way only, from the CPU out.'},
+ {t:'t6',q:'During the fetch stage, the contents of the program counter are copied into which register?',
+  o:['The accumulator','The memory address register','The instruction register','The memory data register'],a:1,
+  e:'PC → MAR, because the MAR is what is wired to the address bus. The instruction then comes back through the MDR and is passed to the IR.'},
+ {t:'t7',q:'What is 11010 in binary as a decimal number?',
+  o:['22','26','28','32'],a:1,
+  e:'16 + 8 + 0 + 2 + 0 = 26. Write the place values above the bits before you add — doing it in your head is where the marks go.'},
+ {t:'t7',q:'To write a negative number in two’s complement you:',
+  o:['Flip all the bits','Flip all the bits and add 1','Add 1 and then flip all the bits','Set the leading bit to 1 and leave the rest alone'],a:1,
+  e:'Flip, then add one. Flipping alone gives you one’s complement, and setting the top bit alone gives you sign-and-magnitude — both are different systems with different answers.'},
+ {t:'t9',q:'Which loop structure always runs its body at least once?',
+  o:['FOR','WHILE','REPEAT UNTIL','None of them'],a:2,
+  e:'REPEAT UNTIL tests at the bottom, so the body has already happened before the condition is ever asked. A WHILE tests at the top and can run zero times.'},
+ {t:'t9',q:'Which flowchart shape is used for READ and WRITE?',
+  o:['A rectangle','A diamond','A rounded rectangle','A parallelogram'],a:3,
+  e:'The slanted box — anything crossing in or out of the program. Using a rectangle for READ is the most commonly lost flowchart mark there is.'}
+];
+
+function initFeeler(){
+  var at=0,ans=[],started=false,perm=[];
+  var counts={};FEEL.forEach(function(f){counts[f.t]=(counts[f.t]||0)+1;});
+  $('#fCover').innerHTML=TOPICS.map(function(t){
+    return '<tr><td class="l">'+esc(t.tab.replace(/^\d+(\.\d+)? · /,''))+' <span style="color:var(--ink3)">('+esc(t.title)+')</span></td>'+
+      '<td class="mono">'+(counts[t.k]||0)+'</td></tr>';}).join('');
+
+  function draw(){
+    var f=FEEL[at];
+    if(!perm[at])perm[at]=shuffleOpts(f);
+    $('#fPos').textContent='Question '+(at+1)+' of '+FEEL.length;
+    $('#fMeter').style.width=(at/FEEL.length*100)+'%';
+    var opts=perm[at].o.concat([NOIDEA]);
+    $('#fCard').innerHTML='<div class="qpart">'+esc(TMAP[f.t].tab.toUpperCase())+'</div>'+
+      '<div class="qtext">'+f.q+'</div><div class="opts">'+
+      opts.map(function(o,k){
+        return '<button class="opt" type="button" data-k="'+k+'"'+(k===f.o.length?' style="border-style:dashed;color:var(--ink3)"':'')+
+          '><span class="k">'+(k===f.o.length?'—':'ABCD'[k])+'</span><span>'+o+'</span></button>';
+      }).join('')+'</div>';
+    $$('.opt',$('#fCard')).forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=parseInt(b.getAttribute('data-k'),10);
+        var orig=(k===f.o.length)?-1:perm[at].ord[k];
+        ans[at]={k:orig,right:orig===f.a,blank:k===f.o.length};
+        if(at===FEEL.length-1)finish();else{at++;draw();}
+      });
+    });
+  }
+  function finish(){
+    $('#fRun').classList.add('hide');$('#fDone').classList.remove('hide');
+    var sc={},bl={};
+    TOPICS.forEach(function(t){sc[t.k]=0;bl[t.k]=0;});
+    FEEL.forEach(function(f,i){
+      if(ans[i]&&ans[i].right)sc[f.t]++;
+      if(ans[i]&&ans[i].blank)bl[f.t]++;
+    });
+    $('#fMap').innerHTML=TOPICS.map(function(t){
+      var n=counts[t.k]||0,got=sc[t.k],pc=n?Math.round(got/n*100):0;
+      var vd=pc>=100?['ok','SOLID']:pc>=50?['mid','SHAKY']:['bad','START HERE'];
+      var col=pc>=100?'var(--mint)':pc>=50?'var(--amber)':'var(--red)';
+      return '<div class="maprow"><span class="nm">'+esc(t.title)+'</span>'+
+        '<span class="bar"><i style="width:'+Math.max(pc,4)+'%;background:'+col+'"></i></span>'+
+        '<span class="sc">'+got+'/'+n+'</span>'+
+        '<span class="vd '+vd[0]+'">'+vd[1]+'</span>'+
+        '<a href="#revise" data-go="'+t.k+'">drill →</a></div>';
+    }).join('');
+    $$('#fMap a[data-go]').forEach(function(a){
+      a.addEventListener('click',function(e){e.preventDefault();openTopic(a.getAttribute('data-go'));});
+    });
+    var order=TOPICS.slice().sort(function(x,y){
+      var d=sc[x.k]-sc[y.k];return d!==0?d:x.ix-y.ix;});
+    var weak=order.filter(function(t){return sc[t.k]<(counts[t.k]||0);});
+    $('#fRank').innerHTML=(weak.length?weak:order.slice(0,3)).slice(0,5).map(function(t){
+      return '<li><span><b>'+esc(t.title)+'</b> — <a href="#revise" data-go="'+t.k+'" style="color:var(--hot)">open the drill</a>'+
+        (bl[t.k]?' <span style="color:var(--ink3);font-size:.86rem">(you pressed “no idea” here)</span>':'')+'</span></li>';
+    }).join('');
+    $$('#fRank a[data-go]').forEach(function(a){
+      a.addEventListener('click',function(e){e.preventDefault();openTopic(a.getAttribute('data-go'));});
+    });
+    var total=0;FEEL.forEach(function(f,i){if(ans[i]&&ans[i].right)total++;});
+    var blanks=0;FEEL.forEach(function(f,i){if(ans[i]&&ans[i].blank)blanks++;});
+    var msg='<b>'+total+' out of '+FEEL.length+'.</b> ';
+    if(total>=15)msg+='There is not much wrong here. Go straight to the Paper 1 practice — mixing the topics together is the thing that will actually stretch you, and it will find the gaps this check was too short to see.';
+    else if(total>=11)msg+='Solid base with real holes in it. Do the two or three drills at the top of the list properly, then take the Paper 1 practice. Do not reread the topics you got right.';
+    else if(total>=6)msg+='Enough time to fix this, if you spend it on the right things. Work down the list above and resist the urge to start at topic 1 — that is the comfortable choice, not the useful one.';
+    else msg+='Start at the top of the list and take one topic at a time. Do not attempt the Paper 1 practice yet; it will only tell you what you already know. Two topics done properly today beats eight skimmed.';
+    if(blanks>=3)msg+=' You pressed <b>no idea</b> '+blanks+' times — that is the most useful thing you did this morning. Those are not weaknesses to feel bad about, they are the exact list of what to do first.';
+    $('#fAdvice').innerHTML=msg;
+    $('#fGo').onclick=function(){openTopic((weak[0]||order[0]).k);};
+    $('#fReview').onclick=function(){
+      var box=$('#fReviewBox');
+      if(box.innerHTML){box.innerHTML='';return;}
+      var wrong=FEEL.map(function(f,i){return {f:f,i:i};}).filter(function(r){return !(ans[r.i]&&ans[r.i].right);});
+      if(!wrong.length){box.innerHTML='<div class="panel"><b>Nothing to review — you got all sixteen.</b></div>';return;}
+      box.innerHTML='<h3 style="margin:22px 0 12px">What you missed</h3>'+wrong.map(function(r){
+        var f=r.f,a=ans[r.i];
+        return '<div class="rev" style="border-left:4px solid var(--red)">'+
+          '<div class="qpart">'+esc(TMAP[f.t].tab.toUpperCase())+'</div>'+
+          '<div class="qq">'+f.q+'</div><div class="ln2">'+
+          (a&&a.blank?'<span style="color:var(--ink3)">You said you had no idea.</span><br>':
+            '<span style="color:#8E2A17">You chose: '+esc(f.o[a?a.k:0])+'</span><br>')+
+          '<b style="color:#0B5F50">Answer: '+esc(f.o[f.a])+'</b><br>'+f.e+'</div></div>';
+      }).join('');
+      jump('fReviewBox');
+    };
+    $('#fAgain').onclick=function(){at=0;ans=[];perm=[];$('#fDone').classList.add('hide');$('#fReviewBox').innerHTML='';
+      $('#fRun').classList.remove('hide');draw();jump('feeler');};
+  }
+  function begin(){started=true;at=0;ans=[];perm=[];
+    $('#fIntro').classList.add('hide');$('#fDone').classList.add('hide');$('#fReviewBox').innerHTML='';
+    $('#fRun').classList.remove('hide');draw();}
+  $('#fStart').addEventListener('click',begin);
+  $('#goFeeler').addEventListener('click',function(){jump('feeler');if(!started)begin();});
+  $('#goRevise').addEventListener('click',function(){jump('revise');});
+}
+
+/* ==================================================================
+   TOPIC REVISION CONTENT
+   ================================================================== */
+var REV={
+ t1:{drill:'sortVolatile',
+  facts:[
+   ['Volatile','Loses everything without power. <b>RAM, cache and registers are volatile.</b> ROM, flash, magnetic disk, optical disc and tape are not. That single split is worth marks every year. (You met registers properly in topic 5 and cache in topic 6 — topic 1 only mentions them.)'],
+   ['The ladder','Registers → cache → RAM → SSD/hard disk → optical/tape. Going down: slower, bigger, cheaper per byte. Going up: faster, smaller, dearer. Every real machine is a compromise along that ladder.'],
+   ['Three access methods','<b>Serial</b> — you must pass everything before it (tape). <b>Direct</b> — jump near, then search a little (hard disk, CD). <b>Random</b> — any location takes the same time (RAM). A hard disk is direct, not random.'],
+   ['The ROM family','<b>PROM</b> written once. <b>EPROM</b> erased with ultraviolet light. <b>EEPROM</b> erased electrically. <b>Flash</b> is EEPROM erased in blocks — which is why SSDs and memory cards are flash.'],
+   ['Units in full','<b>8 bits = 1 byte.</b> Then × 1024 each time: <b>1 KB = 1024 bytes · 1 MB = 1024 KB · 1 GB = 1024 MB · 1 TB = 1024 GB.</b> A drive sold as 500 GB shows as about 465 because the maker counted in powers of ten and the operating system counts in powers of two. <span style="color:var(--hot)">The table for this was blank on the lesson page — learn it from here.</span>'],
+   ['Primary and secondary','<b>Primary</b> storage is what the CPU can reach directly — registers, cache, RAM, ROM. <b>Secondary</b> storage is everything it cannot: disks, SSDs, optical, tape. Data has to be copied from secondary into primary before it can be used. <span style="color:var(--hot)">Not covered in the lesson; it is standard exam vocabulary.</span>'],
+   ['The five sizes','<b>Supercomputer</b> (scientific modelling) · <b>mainframe</b> (huge transaction volumes, banks) · <b>minicomputer</b> / midrange (departmental) · <b>microcomputer</b> (desktops, laptops, phones) · <b>embedded</b> (inside a microwave or a car). <span style="color:var(--hot)">The lesson gave analogies but only named the first — learn all five names.</span>']],
+  p1:'Name-the-type and classify-the-device questions, plus one calculation. Expect "state two differences between X and Y" — answer with a property, not an example.',
+  p2:'A capacity calculation with working shown (how many images of size X fit on a disk of size Y), or a justify-your-choice question about which storage a given scenario needs.'},
+
+ t2:{drill:'gateFire',
+  facts:[
+   ['The seven','<b>AND</b> all 1s. <b>OR</b> any 1. <b>NOT</b> invert. <b>NAND</b> = NOT AND. <b>NOR</b> = NOT OR. <b>XOR</b> = 1 when inputs <em>differ</em>. <b>XNOR</b> = 1 when inputs are the <em>same</em>.'],
+   ['Universal gates','NAND and NOR are <b>universal</b> — any circuit at all can be built from one of them alone. That is why real chips are mostly NAND.'],
+   ['Truth table to circuit','<b>SCAN</b> the output column for 1s → <b>MARK</b> each of those rows (plain if the input is 1, primed if 0) → <b>WRITE</b> each row as an AND term → <b>SUM</b> the terms with OR → <b>DRAW</b> it. That drill answers every "derive the expression" question.'],
+   ['Table size','n inputs means 2ⁿ rows. Write the input columns as binary counting order (000, 001, 010…) and you will never miss a row.'],
+   ['Fundamental versus derived','Only <b>AND, OR and NOT</b> are fundamental. NAND, NOR and XNOR are just those three with the output flipped, and XOR is a specific wiring of AND, OR and NOT. If you can build the three, you can build all seven.'],
+   ['Precedence — read it carefully','<span class="mono">A′B</span> means (NOT A) AND B. <span class="mono">(AB)′</span> means NOT (A AND B). <b>They are completely different functions</b>, and the only thing telling them apart is where the prime sits. Misreading this turns a correct method into a wrong answer.']],
+  p1:'Read-the-circuit and complete-the-truth-table questions. Fast marks if you know the seven gates cold, and a guaranteed loss if you confuse XOR with OR.',
+  p2:'Derive a Boolean expression from a truth table and draw the circuit, or trace a given circuit backwards to its expression. The marks are in the intermediate terms, so write every one of them down — never jump straight to a final answer.'},
+
+ t3:{drill:'pinCalc',
+  facts:[
+   ['Half adder','<b>SUM = A ⊕ B</b>, <b>CARRY = A · B</b>. Two inputs, two outputs, two gates. Learn those two equations as a pair.'],
+   ['Full adder','Three inputs (A, B, Cᵢₙ) and two outputs (SUM, Cₒᵤₜ). Built from two half adders plus one OR gate on the carries.'],
+   ['Multiplexer','2ⁿ data inputs, <b>n select lines</b>, one output. It chooses. A 4-to-1 MUX has 2 select lines; an 8-to-1 has 3.'],
+   ['Decoder and encoder','<b>Decoder:</b> n inputs → 2ⁿ outputs, exactly one active. <b>Encoder:</b> the reverse, 2ⁿ inputs → n outputs. A <b>priority</b> encoder adds a VALID output and decides what to do when two inputs are active at once.'],
+   ['Why carry is slow','In a <b>ripple-carry</b> adder each stage waits for the carry from the one before, so delay grows with width. <b>Carry-lookahead</b> works all the carries out in parallel from the inputs — more gates, far less waiting.']],
+  p1:'Pin counting ("how many select lines"), identifying a circuit from its diagram, and stating what a named block does in one sentence.',
+  p2:'Draw a full adder from two half adders, or complete the truth table for a decoder or priority encoder. Label every input and output — unlabelled diagrams lose marks even when the wiring is right.'},
+
+ t3b:{drill:'segLab',
+  facts:[
+   ['The display','Seven bars labelled <b>a to g</b> arranged as an 8. Every digit from 0 to 9 lights its own set of bars. <b>8 lights all seven; 1 lights only b and c.</b>'],
+   ['BCD in, digit out','Four switches <b>S8 S4 S2 S1</b> carry the number in binary. Only <b>0 to 9</b> are used — that is what BCD means, and it is why 1010 to 1111 are never handled.'],
+   ['Two stages, two questions','The <b>AND row</b> answers &ldquo;<em>which number is this?</em>&rdquo; — one AND gate per number, exactly one firing at a time. The <b>NOR column</b> answers &ldquo;<em>should this bar be off?</em>&rdquo; — one NOR gate per bar.'],
+   ['Wiring an AND gate','One pin per switch, always four. A bit of <b>1</b> connects the switch <b>straight</b>; a bit of <b>0</b> connects it <b>through its NOT</b>. Leave a pin empty and it reads as 0, which silently breaks the gate.'],
+   ['What a dot means','A dot says <b>&ldquo;this number turns this bar OFF&rdquo;</b>. A NOR gate’s pins are the dots in its column. Twenty-one dots in the whole grid, and <b>row 8 has none</b> because 8 turns nothing off.'],
+   ['Why NOR and not OR','A NOR outputs 1 — bar lit — only when <b>every</b> input is 0, that is, when no number wanting this bar off is active. Bar <b>c</b> needs only one dot so it becomes a NOT; bar <b>e</b> needs six, the biggest gate on the board.']],
+  p1:'Which segments a given digit lights, what BCD means, and the AND/NOR pin rules. Short and factual.',
+  p2:'Complete a truth table for a decoder, or state which gate drives a named segment and why. If asked to draw it, label the four switches and show which pins go through an inverter — that is where the marks are.'},
+
+ t4:{drill:'ffFire',
+  facts:[
+   ['The actual difference','<b>Combinational</b> output depends only on the inputs right now. <b>Sequential</b> also depends on what happened before. The thing that makes it sequential is a <b>feedback loop</b>.'],
+   ['Latch versus flip-flop','A <b>latch is level-triggered</b> — it follows its input the whole time the enable is high. A <b>flip-flop is edge-triggered</b> — it changes only at the instant of a clock edge. Master-slave is how you build that edge behaviour.'],
+   ['SR','00 hold · 01 reset · 10 set · <b>11 invalid</b>. That forbidden combination is the reason the JK exists.'],
+   ['JK, D and T','<b>JK:</b> 00 hold, 01 reset, 10 set, <b>11 toggle</b>. <b>D:</b> Q simply follows D — one input, no invalid state. <b>T:</b> T = 1 toggles, T = 0 holds.'],
+   ['Override pins','PRE′ and CLR′ are <b>asynchronous</b> — they ignore the clock completely and act the moment they are pulled low. Active low, which is what the prime mark means.']],
+  p1:'Characteristic-table questions ("given J, K and Q, what is Q next") and the latch-versus-flip-flop definition. Both are pure recall and both are free marks.',
+  p2:'Complete a timing diagram, or explain what a named flip-flop does and where it is used. For timing diagrams: find the edges first, mark them with vertical lines, then work left to right one edge at a time.'},
+
+ t5:{drill:'shiftLab',
+  facts:[
+   ['Read the four letters','<b>SISO</b>, <b>SIPO</b>, <b>PISO</b>, <b>PIPO</b>. Serial or Parallel, In then Out. The name tells you the behaviour, so there is nothing extra to memorise.'],
+   ['The trade-off','Serial needs <b>one clock pulse per bit</b>; parallel needs <b>one pulse for the whole word</b>. Serial saves pins and costs time; parallel costs pins and saves time.'],
+   ['The translators','<b>SIPO converts serial to parallel. PISO converts parallel to serial.</b> Those two are how a CPU talks to a serial port, a keyboard or an SPI device.'],
+   ['Shifting is arithmetic','Shift left = multiply by 2. Shift right = divide by 2. That is why shift registers appear inside multipliers.'],
+   ['Two kinds of counter','<b>Ripple (asynchronous):</b> each flip-flop clocks the next, delays add up, glitches appear. <b>Synchronous:</b> one shared clock with AND gating, every output changes together. Synchronous is faster and needs more gates.'],
+   ['The named registers','<b>PC</b> address of the next instruction · <b>MAR</b> the address being accessed · <b>MDR/MBR</b> the data in transit · <b>IR/CIR</b> the instruction being decoded · <b>ACC</b> the ALU’s working value.']],
+  p1:'Identify the register type from a description or diagram, count clock pulses, and name what each CPU register holds.',
+  p2:'Draw a 4-bit shift register from D flip-flops and trace its contents pulse by pulse in a table. Draw the flip-flops in a row, label Q₃ to Q₀, and show the shared clock line — that line is worth a mark on its own.'},
+
+ t6:{drill:'fdeOrder',
+  facts:[
+   ['Four parts','<b>Control unit</b> (decodes and generates control signals), <b>ALU</b> (arithmetic and logic), <b>registers</b> (fast working storage), <b>buses</b> (the wiring between them).'],
+   ['Three buses','<b>Address</b> — one way, CPU to memory; its <em>width</em> sets how much memory can be addressed (2³² ≈ 4 GB). <b>Data</b> — two way. <b>Control</b> — read, write, clock, interrupt.'],
+   ['Fetch–decode–execute','PC → MAR · memory → MDR · MDR → IR · <b>PC incremented during fetch</b> · CU decodes · ALU executes · result to the accumulator. A jump works by <b>overwriting the PC</b>.'],
+   ['Why cache works','<b>Temporal locality:</b> if you used it, you will probably use it again soon. <b>Spatial locality:</b> if you used it, you will probably want its neighbours. Cache is a bet on both.'],
+   ['Addressing modes','<b>Immediate</b> — <span class="mono">LOAD #5</span> loads the number 5. <b>Direct</b> — <span class="mono">LOAD 5</span> loads whatever is stored at address 5. One hash mark, completely different instruction.']],
+  p1:'Order the fetch–execute cycle, name which bus does what, and one address-bus width calculation. The ordering question appears almost every year.',
+  p2:'Describe the fetch–decode–execute cycle in full prose with the registers named, or trace a short machine-code program through the registers. Name the register at every step; "the data is moved" earns nothing.'},
+
+ t7:{drill:'baseDrill',
+  facts:[
+   ['Converting','<b>Decimal to any base:</b> divide repeatedly by the base, read the remainders <em>bottom to top</em>. <b>Any base to decimal:</b> multiply each digit by its place value and add.'],
+   ['The shortcut','<b>Binary to hex: group in fours from the right. Binary to octal: group in threes.</b> Pad the left with zeros to fill the last group. Never go through decimal — it is slower and you will make an arithmetic slip.'],
+   ['Two’s complement','<b>Flip every bit, then add 1.</b> An 8-bit two’s complement number runs from −128 to +127. The leading bit is the sign: 1 means negative.'],
+   ['Reading one back','To find the size of a negative two’s complement number, <b>flip and add 1 again</b> — the operation is its own inverse. Do not try to read it as a plain binary number.'],
+   ['IEEE 754 single precision','<b>1 sign bit · 8 exponent bits · 23 mantissa bits.</b> The exponent is stored <b>biased by 127</b>, so store (exponent + 127). The leading 1 of the normalised mantissa is <b>implied and not stored</b>.'],
+   ['Characters','<b>ASCII</b> 7 bits = 128 characters; extended ASCII 8 bits = 256. <b>Unicode</b> covers every script; <b>UTF-8</b> encodes it in 1 to 4 bytes and is backwards compatible with ASCII. <b>BCD</b> stores each decimal digit in its own 4 bits.']],
+  p1:'Straight conversions and one two’s complement question. These are the most reliable marks on the whole paper — and the easiest to lose by rushing.',
+  p2:'A full IEEE 754 encoding or decoding with every step shown, or binary addition with the carries written in. <b>Show the division remainders and the place values.</b> A bare correct answer with no working scores a fraction of the marks.'},
+
+ t9:{drill:'traceFill',
+  facts:[
+   ['Six steps','Define the problem · analyse it · propose solutions · evaluate and choose · develop the algorithm · test and validate. The expensive mistakes all happen in step one.'],
+   ['Four properties','An algorithm must be <b>precise, unambiguous, finite</b> and in a <b>logical sequence</b>. And four written sections: <b>header, declarations, body, terminator</b>. A missing STOP is the cheapest mark on the paper to throw away.'],
+   ['Which loop','<b>FOR</b> when you know the count. <b>WHILE</b> when you do not. <b>REPEAT UNTIL</b> when it must happen at least once. A WHILE can run <b>zero</b> times; a REPEAT cannot.'],
+   ['Flowchart shapes','Rounded = <b>terminator</b> (START/STOP only) · parallelogram = <b>input/output</b> · rectangle = <b>process</b> · diamond = <b>decision</b> with exactly two labelled exits. One arrow out of a diamond means it should have been a rectangle.'],
+   ['Trace tables','One column per variable plus OUTPUT · one row per change · carry values across · a new row for every loop pass. Be the computer and be stupid about it; the moment you skip ahead you make the mistake the question was built to catch.'],
+   ['Testing and requirements','Test data is <b>normal</b>, <b>extreme/boundary</b> or <b>abnormal/erroneous</b>. <b>Functional</b> requirements are what the system does; <b>non-functional</b> is how well it does it.']],
+  p1:'Which loop, which shape, which property, and short trace questions. Reading code accurately under time pressure is the skill being tested.',
+  p2:'Write an algorithm in pseudocode <em>and</em> draw its flowchart, plus a full trace table. This is usually the biggest single question on Paper 2. Both notations, every row of the table.'}
+};
+
+function openTopic(k){
+  var ix=TMAP[k]?TMAP[k].ix:0;
+  var ts=$$('.tab',$('#rSel'));
+  if(ts[ix])ts[ix].click();
+  jump('revise');
+}
+
+function initRevise(){
+  var host=$('#rBody');
+  tabs($('#rSel'),TOPICS.map(function(t){return t.tab;}),function(i){
+    var t=TOPICS[i],r=REV[t.k];
+    host.innerHTML=
+      '<div class="panel"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px">'+
+        '<h3 style="margin:0">'+esc(t.title)+'</h3>'+
+        '<a href="'+t.url+'" style="font-size:.84rem;color:var(--hot);font-weight:600">open the full lesson →</a></div>'+
+      '<p style="font-size:.9rem;color:var(--ink3);margin:0 0 12px">If you remember nothing else from this topic, remember these.</p>'+
+      r.facts.map(function(f){
+        return '<div class="fact"><span class="d">'+esc(f[0])+'</span><span>'+f[1]+'</span></div>';}).join('')+
+      '<div class="two" style="margin-top:18px">'+
+        '<div class="angle"><h5>WHAT PAPER 1 ASKS</h5><p>'+r.p1+'</p></div>'+
+        '<div class="angle"><h5>WHAT PAPER 2 ASKS</h5><p>'+r.p2+'</p></div>'+
+      '</div>'+
+      '<div id="drillHost"></div></div>';
+    try{DRILLS[r.drill]($('#drillHost'));}
+    catch(e){if(window.console&&console.error)console.error(r.drill,e);}
+  });
+}
+
+/* ==================================================================
+   DRILL ENGINES
+   ================================================================== */
+/* generic multiple-choice rapid fire */
+function RapidFire(host,o){
+  var done=0,right=0,streak=0,best=0,cur=null,locked=false;
+  host.innerHTML='<div class="drill"><h4>'+esc(o.title)+'</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0">'+o.blurb+'</p>'+
+    '<div class="bigq" id="rfQ"></div><div class="pickrow" id="rfP"></div>'+
+    '<div class="feedback" id="rfF"></div>'+
+    '<div class="streak" style="margin-top:14px"><span>answered <b id="rfN">0</b></span>'+
+      '<span>correct <b id="rfR">0</b></span><span>streak <b id="rfS">0</b></span>'+
+      '<span>best <b id="rfB">0</b></span>'+
+      '<button class="btn ghost" id="rfNext" style="margin-left:auto">Next →</button></div></div>';
+  function paint(){
+    $('#rfN',host).textContent=done;$('#rfR',host).textContent=right;
+    $('#rfS',host).textContent=streak;$('#rfB',host).textContent=best;
+  }
+  function next(){
+    cur=o.gen();locked=false;
+    $('#rfQ',host).innerHTML=cur.q;
+    $('#rfF',host).className='feedback';
+    $('#rfP',host).innerHTML=cur.o.map(function(x,k){
+      return '<button class="pick" type="button" data-k="'+k+'">'+x+'</button>';}).join('');
+    $$('.pick',$('#rfP',host)).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(locked)return;locked=true;
+        var k=parseInt(b.getAttribute('data-k'),10),ok=(k===cur.a);
+        done++;if(ok){right++;streak++;if(streak>best)best=streak;}else streak=0;
+        $$('.pick',$('#rfP',host)).forEach(function(x,j){
+          x.disabled=true;
+          if(j===cur.a)x.classList.add('right');
+          else if(j===k)x.classList.add('wrong');});
+        say($('#rfF',host),'<b>'+(ok?'Yes.':'No — it is '+cur.o[cur.a]+'.')+'</b> '+cur.e,ok);
+        paint();
+      });
+    });
+  }
+  $('#rfNext',host).addEventListener('click',next);
+  paint();next();
+}
+
+/* generic typed-answer drill */
+function TypeDrill(host,o){
+  var done=0,right=0,streak=0,best=0,cur=null,locked=false;
+  host.innerHTML='<div class="drill"><h4>'+esc(o.title)+'</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0">'+o.blurb+'</p>'+
+    '<div class="bigq" id="tdQ"></div>'+
+    '<div class="inprow" style="margin-top:12px"><input id="tdA" autocomplete="off" spellcheck="false" aria-label="your answer" style="font-family:\'JetBrains Mono\',monospace;font-size:1rem">'+
+      '<button class="btn accent" id="tdC">Check</button>'+
+      '<button class="btn ghost" id="tdS">Show me</button></div>'+
+    '<div class="feedback" id="tdF"></div>'+
+    '<div class="streak" style="margin-top:14px"><span>answered <b id="tdN">0</b></span>'+
+      '<span>correct <b id="tdR">0</b></span><span>streak <b id="tdSt">0</b></span>'+
+      '<span>best <b id="tdB">0</b></span>'+
+      '<button class="btn ghost" id="tdNext" style="margin-left:auto">Next →</button></div></div>';
+  function paint(){
+    $('#tdN',host).textContent=done;$('#tdR',host).textContent=right;
+    $('#tdSt',host).textContent=streak;$('#tdB',host).textContent=best;
+  }
+  function next(){
+    cur=o.gen();locked=false;
+    $('#tdQ',host).innerHTML=cur.q;
+    $('#tdA',host).value='';$('#tdA',host).placeholder=cur.ph||'';
+    $('#tdF',host).className='feedback';
+    $('#tdA',host).focus();
+  }
+  function check(){
+    if(locked)return;
+    var v=$('#tdA',host).value.trim();
+    if(v===''){say($('#tdF',host),'Type an answer first — or press <b>Show me</b>.',false);return;}
+    locked=true;done++;
+    var ok=o.same(v,cur);
+    if(ok){right++;streak++;if(streak>best)best=streak;}else streak=0;
+    say($('#tdF',host),'<b>'+(ok?'Correct.':'Not quite — the answer is '+cur.a+'.')+'</b> '+cur.e,ok);
+    paint();
+  }
+  $('#tdC',host).addEventListener('click',check);
+  $('#tdA',host).addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  $('#tdS',host).addEventListener('click',function(){
+    if(!locked){locked=true;done++;streak=0;paint();}
+    $('#tdA',host).value=cur.a;
+    say($('#tdF',host),'<b>The answer is '+cur.a+'.</b> '+cur.e,true);
+  });
+  $('#tdNext',host).addEventListener('click',next);
+  paint();next();
+}
+
+/* ==================================================================
+   THE EIGHT DRILLS
+   ================================================================== */
+var DRILLS={};
+
+/* ---- T1: volatile / non-volatile ---- */
+var VOL=[
+ {t:'RAM',b:'v',why:'the working memory — the classic volatile example, and the one the question is usually about.'},
+ {t:'Cache',b:'v',why:'cache is built from the same kind of fast volatile memory as RAM, just closer to the CPU.'},
+ {t:'Registers',b:'v',why:'inside the CPU itself, built from flip-flops, and they lose their contents the instant power goes.'},
+ {t:'ROM',b:'n',why:'read-only memory keeps its contents permanently — that is the whole point of putting the boot code there.'},
+ {t:'PROM',b:'n',why:'programmable once, then permanent. Still ROM.'},
+ {t:'EPROM',b:'n',why:'erasable with ultraviolet light, but it holds its contents with no power.'},
+ {t:'EEPROM',b:'n',why:'erasable electrically, and non-volatile.'},
+ {t:'Flash / SSD',b:'n',why:'flash is EEPROM erased in blocks. Your phone keeps its photos when it is switched off.'},
+ {t:'Hard disk',b:'n',why:'magnetic storage. The magnetism does not need power to stay put.'},
+ {t:'Magnetic tape',b:'n',why:'non-volatile, and still used for backups precisely because it keeps data for decades.'},
+ {t:'CD / DVD',b:'n',why:'optical storage — physical pits in a disc. Nothing to forget.'}
+];
+var UNITS=['bit','byte','KB','MB','GB','TB'];
+function unitFactor(hi,lo){ /* hi/lo are indices into UNITS */
+  var f=1,i;
+  for(i=hi;i>lo;i--)f*= (i===1?8:1024);
+  return f;
+}
+DRILLS.sortVolatile=function(host){
+  host.innerHTML='<div id="svWrap"></div><div id="unWrap"></div>';
+  var h2=$('#unWrap',host);
+  TypeDrill(h2,{title:'Units — get these automatic',
+    blurb:'The lesson page left this table blank, so drill it here. Type the number only, with no unit and no commas. Every one of these is a mark somewhere.',
+    ph:'a number',
+    same:function(v,c){return String(v).replace(/[\s,]/g,'')===String(c.a);},
+    gen:function(){
+      var hi=1+rnd(5),steps=1+rnd(2),lo=hi-steps;
+      if(lo<0){lo=0;steps=hi;}
+      var n=1+rnd(8),f=unitFactor(hi,lo),ans=n*f;
+      var plu=function(i,c){return UNITS[i]+((i<=1&&c!==1)?'s':'');};
+      return {q:'How many <b>'+plu(lo,ans)+'</b> are there in <b>'+n+' '+plu(hi,n)+'</b>?',
+        a:String(ans),
+        e:n+' '+UNITS[hi]+' × '+f.toLocaleString('en')+' = '+ans.toLocaleString('en')+' '+UNITS[lo]+
+          '. Remember the ladder: <b>8 bits = 1 byte</b>, then <b>×1024</b> for every step after that — KB, MB, GB, TB.'};
+    }});
+  host=$('#svWrap',host);
+  host.innerHTML='<div class="drill"><h4>The blackout test</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0 0 14px">Drag each one into the right bin, or tap it and then tap a bin. If the power cut off right now, which of these would still know what it was holding?</p>'+
+    '<div class="pool" id="svPool"></div><div class="bins" id="svBins"></div>'+
+    '<div class="btnrow"><button class="btn accent" id="svCheck">Check</button>'+
+    '<button class="btn ghost" id="svReset">Reset</button></div>'+
+    '<div class="feedback" id="svFb"></div></div>';
+  var s=new Sorter({pool:$('#svPool',host),bins:$('#svBins',host),fb:$('#svFb',host),
+    binDefs:[{id:'v',title:'Volatile',hint:'Forgets without power'},
+             {id:'n',title:'Non-volatile',hint:'Remembers without power'}],
+    items:VOL,
+    win:'Eleven out of eleven. The short version for the exam: <b>only RAM, cache and registers are volatile</b> — everything else on this list keeps its contents. If you can say that sentence you can answer any question in this part of the topic.'});
+  $('#svCheck',host).addEventListener('click',function(){s.check();});
+  $('#svReset',host).addEventListener('click',function(){s.reset();});
+};
+
+/* ---- T2: gate rapid fire ---- */
+var GFN={AND:function(a,b){return a&&b?1:0;},OR:function(a,b){return a||b?1:0;},
+  NAND:function(a,b){return a&&b?0:1;},NOR:function(a,b){return a||b?0:1;},
+  XOR:function(a,b){return a!==b?1:0;},XNOR:function(a,b){return a===b?1:0;}};
+var GWHY={AND:'AND gives 1 only when every input is 1.',OR:'OR gives 1 when at least one input is 1.',
+  NAND:'NAND is NOT-AND: the only 0 is when both inputs are 1.',
+  NOR:'NOR is NOT-OR: the only 1 is when both inputs are 0.',
+  XOR:'XOR gives 1 when the inputs are different.',XNOR:'XNOR gives 1 when the inputs are the same.'};
+var GID=[
+ {d:'outputs 1 only when <b>every</b> input is 1',a:'AND'},
+ {d:'outputs 1 when <b>at least one</b> input is 1',a:'OR'},
+ {d:'outputs 0 only when <b>every</b> input is 1',a:'NAND'},
+ {d:'outputs 1 only when <b>every</b> input is 0',a:'NOR'},
+ {d:'outputs 1 only when its inputs are <b>different</b>',a:'XOR'},
+ {d:'outputs 1 only when its inputs are the <b>same</b>',a:'XNOR'}
+];
+DRILLS.gateFire=function(host){
+  var names=['AND','OR','NAND','NOR','XOR','XNOR'];
+  RapidFire(host,{title:'Gate rapid fire',
+    blurb:'Two kinds of question, mixed. Keep going until the streak counter embarrasses you into fluency — these need to be instant, not worked out.',
+    gen:function(){
+      if(rnd(10)<6){
+        var g=pick(names),a=rnd(2),b=rnd(2),out=GFN[g](a,b);
+        return {q:'A <b>'+g+'</b> gate has inputs <span class="mono">A = '+a+'</span> and <span class="mono">B = '+b+
+            '</span>. What is the output?',
+          o:['0','1'],a:out,
+          e:GWHY[g]+' Here the inputs were '+a+' and '+b+', so the output is '+out+'.'};
+      }
+      var it=pick(GID),opts=[it.a],p;
+      while(opts.length<4){p=pick(names);if(opts.indexOf(p)<0)opts.push(p);}
+      for(var i=opts.length-1;i>0;i--){var j=rnd(i+1),t=opts[i];opts[i]=opts[j];opts[j]=t;}
+      return {q:'Which gate '+it.d+'?',o:opts,a:opts.indexOf(it.a),
+        e:GWHY[it.a]+' Watch the pairs: AND/NAND and OR/NOR are exact opposites, and so are XOR/XNOR.'};
+    }});
+};
+
+/* ---- T3: pin counting ---- */
+DRILLS.pinCalc=function(host){
+  var kinds=['muxSel','muxIn','decOut','decIn','encOut','encIn','fact'];
+  var facts=[
+   {q:'Which single gate produces the <b>SUM</b> output of a half adder?',a:'XOR',
+    e:'SUM = A ⊕ B. The CARRY is the AND of the same two inputs.'},
+   {q:'Which single gate produces the <b>CARRY</b> output of a half adder?',a:'AND',
+    e:'CARRY = A · B — there is only a carry when both inputs are 1.'},
+   {q:'How many <b>inputs</b> does a full adder have?',a:'3',
+    e:'A, B and the carry-in. That carry-in is the only difference from a half adder, and it is what lets you chain them.'},
+   {q:'How many <b>outputs</b> does a full adder have?',a:'2',
+    e:'SUM and carry-out. Two in a half adder as well — it is the inputs that differ.'},
+   {q:'How many <b>half adders</b> are needed to build one full adder?',a:'2',
+    e:'Two half adders plus one OR gate to combine the two carries.'},
+   {q:'How many <b>outputs</b> does a multiplexer have?',a:'1',
+    e:'Always exactly one. A MUX chooses; a decoder is the one with many outputs.'}
+  ];
+  TypeDrill(host,{title:'Pin counting and adder recall',
+    blurb:'Type the number or the gate name. Every one of these is a one-mark question somewhere on Paper 1, and they are all the same two rules: <b>2ⁿ ↔ n</b>, and the two half-adder equations.',
+    ph:'answer',
+    same:function(v,c){return String(v).trim().toUpperCase().replace(/\s+/g,'')===String(c.a).toUpperCase();},
+    gen:function(){
+      var k=pick(kinds),n,N;
+      if(k==='fact')return pick(facts);
+      n=2+rnd(5);N=Math.pow(2,n);
+      if(k==='muxSel')return {q:'A multiplexer has <b>'+N+' data inputs</b>. How many <b>select lines</b> does it need?',a:String(n),
+        e:'2<sup>'+n+'</sup> = '+N+', so '+n+' select lines. n select lines can address 2ⁿ inputs — that is the only rule here.'};
+      if(k==='muxIn')return {q:'A multiplexer has <b>'+n+' select lines</b>. How many <b>data inputs</b> can it choose between?',a:String(N),
+        e:n+' select lines give 2<sup>'+n+'</sup> = '+N+' different combinations, so it can pick one of '+N+'.'};
+      if(k==='decOut')return {q:'A decoder has <b>'+n+' input lines</b>. How many <b>outputs</b> does it have?',a:String(N),
+        e:'A decoder turns n inputs into 2ⁿ outputs with exactly one active: 2<sup>'+n+'</sup> = '+N+'.'};
+      if(k==='decIn')return {q:'A decoder has <b>'+N+' outputs</b>. How many <b>inputs</b> does it have?',a:String(n),
+        e:'Work backwards: 2<sup>?</sup> = '+N+', so '+n+' inputs.'};
+      if(k==='encOut')return {q:'An encoder has <b>'+N+' inputs</b>. How many <b>outputs</b> does it have?',a:String(n),
+        e:'An encoder is a decoder in reverse: 2ⁿ inputs give n outputs, so '+N+' inputs give '+n+'.'};
+      return {q:'An encoder has <b>'+n+' outputs</b>. How many <b>inputs</b> can it handle?',a:String(N),
+        e:n+' output bits can label 2<sup>'+n+'</sup> = '+N+' different inputs.'};
+    }});
+};
+
+/* ---- T3b: seven-segment recall ---- */
+var SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
+var SEGGEO={a:[28,14,64,12],b:[94,28,12,68],c:[94,104,12,68],d:[28,174,64,12],e:[14,104,12,68],f:[14,28,12,68],g:[28,94,64,12]};
+DRILLS.segLab=function(host){
+  var target=0,on={},locked=false;
+  function svg(){
+    var h='<svg viewBox="0 0 120 200" width="150" role="img" aria-label="seven segment display">';
+    'abcdefg'.split('').forEach(function(k){
+      var g=SEGGEO[k],lit=!!on[k];
+      h+='<rect class="seg" data-seg="'+k+'" x="'+g[0]+'" y="'+g[1]+'" width="'+g[2]+'" height="'+g[3]+
+         '" rx="5" fill="'+(lit?'#9B2235':'#E3E7EC')+'" stroke="'+(lit?'#7D1B2B':'#CBD2DA')+
+         '" stroke-width="1.5" style="cursor:pointer"/>';
+      var cx=g[0]+g[2]/2,cy=g[1]+g[3]/2;
+      h+='<text x="'+cx+'" y="'+(cy+3.5)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="'+
+         (lit?'#fff':'#8A95A3')+'" style="pointer-events:none">'+k+'</text>';
+    });
+    return h+'</svg>';
+  }
+  function draw(){
+    $('#sgD',host).innerHTML=svg();
+    $$('.seg',$('#sgD',host)).forEach(function(r){
+      r.addEventListener('click',function(){
+        if(locked)return;
+        var k=r.getAttribute('data-seg');
+        if(on[k])delete on[k];else on[k]=1;
+        draw();});
+    });
+  }
+  function next(){
+    target=rnd(10);on={};locked=false;
+    $('#sgQ',host).innerHTML='Click every bar that the digit <b style="font-size:1.5rem">'+target+'</b> lights up.';
+    $('#sgFb',host).className='feedback';
+    draw();
+  }
+  host.innerHTML='<div class="drill"><h4>Which bars light up?</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0 0 6px">Click the segments on or off. This is the grid from the lab, read the other way round — and knowing it cold is what makes the dots obvious.</p>'+
+    '<div class="bigq" id="sgQ"></div>'+
+    '<div class="two" style="gap:18px;align-items:start">'+
+      '<div id="sgD" style="padding:10px 0"></div>'+
+      '<div><div class="btnrow" style="margin-top:0">'+
+        '<button class="btn accent" id="sgC">Check</button>'+
+        '<button class="btn ghost" id="sgS">Show me</button>'+
+        '<button class="btn ghost" id="sgN">Next digit →</button></div>'+
+        '<div class="streak"><span>answered <b id="sgA">0</b></span><span>correct <b id="sgR">0</b></span>'+
+        '<span>streak <b id="sgSt">0</b></span></div>'+
+        '<div class="feedback" id="sgFb"></div></div>'+
+    '</div></div>';
+  var done=0,right=0,streak=0;
+  function stats(){$('#sgA',host).textContent=done;$('#sgR',host).textContent=right;$('#sgSt',host).textContent=streak;}
+  $('#sgC',host).addEventListener('click',function(){
+    if(locked)return;
+    var want=SEG[target].split(''),got=Object.keys(on).sort();
+    var missing=want.filter(function(k){return !on[k];});
+    var extra=got.filter(function(k){return want.indexOf(k)<0;});
+    locked=true;done++;
+    var ok=(!missing.length&&!extra.length);
+    if(ok){right++;streak++;}else streak=0;
+    stats();
+    var offs=['a','b','c','d','e','f','g'].filter(function(k){return want.indexOf(k)<0;});
+    if(ok)say($('#sgFb',host),'<b>Correct.</b> '+target+' lights <span class="mono">'+want.join(' ')+'</span>'+
+      (offs.length?' and turns off <span class="mono">'+offs.join(' ')+'</span> — so in the lab grid, row '+target+' gets '+offs.length+' dot'+(offs.length===1?'':'s')+'.':
+       ' and turns nothing off — which is why row 8 of the grid is empty.'),true);
+    else say($('#sgFb',host),'<b>Not quite.</b> '+target+' lights <span class="mono">'+want.join(' ')+'</span>.'+
+      (missing.length?' You missed <span class="mono">'+missing.join(' ')+'</span>.':'')+
+      (extra.length?' You lit <span class="mono">'+extra.join(' ')+'</span> which should be off.':'')+
+      ' Picture the shape on a microwave clock rather than reasoning it out.',false);
+  });
+  $('#sgS',host).addEventListener('click',function(){
+    on={};SEG[target].split('').forEach(function(k){on[k]=1;});
+    if(!locked){locked=true;done++;streak=0;stats();}
+    draw();
+    say($('#sgFb',host),'<b>That is '+target+'.</b> Look at the shape, then press Next and try the following one.',true);
+  });
+  $('#sgN',host).addEventListener('click',next);
+  stats();next();
+};
+
+/* ---- T4: characteristic tables ---- */
+DRILLS.ffFire=function(host){
+  RapidFire(host,{title:'Characteristic table rapid fire',
+    blurb:'Given the inputs and the current Q, what is Q after the clock edge? Four flip-flop types, mixed. Aim for a streak of ten without thinking.',
+    gen:function(){
+      var ty=pick(['SR','SR','D','JK','JK','T']),q0=rnd(2),o=['0','1','Invalid','Stays as it was'],res,e;
+      if(ty==='SR'){
+        var S=rnd(2),R=rnd(2);
+        if(S===1&&R===1){res=2;e='S = R = 1 is the <b>forbidden</b> combination on an SR latch — both outputs go to the same value and the circuit stops being a memory. This is exactly the problem the JK flip-flop was invented to fix.';}
+        else if(S===0&&R===0){res=q0?1:0;e='S = R = 0 means <b>hold</b> — the output stays at '+q0+'.';}
+        else if(S===1){res=1;e='S = 1, R = 0 <b>sets</b> the output to 1, whatever it was before.';}
+        else {res=0;e='S = 0, R = 1 <b>resets</b> the output to 0, whatever it was before.';}
+        return {q:'An <b>SR</b> flip-flop has <span class="mono">S = '+S+'</span>, <span class="mono">R = '+R+
+          '</span> and currently <span class="mono">Q = '+q0+'</span>. After the clock edge, Q is:',o:o,a:res,e:e};
+      }
+      if(ty==='D'){
+        var D=rnd(2);
+        return {q:'A <b>D</b> flip-flop has <span class="mono">D = '+D+'</span> and currently <span class="mono">Q = '+q0+
+          '</span>. After the clock edge, Q is:',o:o,a:D,
+          e:'Q simply follows D, so Q becomes '+D+'. The D flip-flop has one input and <b>no invalid state</b> — that is why it is the one actually used for registers and memory.'};
+      }
+      if(ty==='T'){
+        var T=rnd(2);
+        return {q:'A <b>T</b> flip-flop has <span class="mono">T = '+T+'</span> and currently <span class="mono">Q = '+q0+
+          '</span>. After the clock edge, Q is:',o:o,a:T?(q0?0:1):(q0?1:0),
+          e:T?('T = 1 <b>toggles</b>, so '+q0+' becomes '+(1-q0)+'. A chain of toggling T flip-flops is exactly how a ripple counter counts.')
+              :('T = 0 <b>holds</b>, so Q stays at '+q0+'.')};
+      }
+      var J=rnd(2),K=rnd(2),a,ee;
+      if(J===0&&K===0){a=q0?1:0;ee='J = K = 0 is <b>hold</b> — Q stays at '+q0+'.';}
+      else if(J===0){a=0;ee='J = 0, K = 1 <b>resets</b> to 0.';}
+      else if(K===0){a=1;ee='J = 1, K = 0 <b>sets</b> to 1.';}
+      else {a=q0?0:1;ee='J = K = 1 <b>toggles</b>, so '+q0+' becomes '+(1-q0)+'. This is the JK’s whole reason for existing: the SR’s invalid combination turned into something useful.';}
+      return {q:'A <b>JK</b> flip-flop has <span class="mono">J = '+J+'</span>, <span class="mono">K = '+K+
+        '</span> and currently <span class="mono">Q = '+q0+'</span>. After the clock edge, Q is:',o:o,a:a,e:ee};
+    }});
+};
+
+/* ---- T5: shift register lab ---- */
+DRILLS.shiftLab=function(host){
+  var type='SIPO',reg=[0,0,0,0],feed=[1,0,1,1],qi=0,pulses=0,moved=-1;
+  function render(){
+    var par=(type.charAt(0)==='P');
+    $('#slBits',host).innerHTML=reg.map(function(b,i){
+      return '<div class="bit'+(b?' on':'')+(moved===i?' moved':'')+'"><span class="v">'+b+'</span><span class="lb">Q'+(3-i)+'</span></div>';
+    }).join('');
+    $('#slQ',host).innerHTML=par?
+      '<span style="color:var(--ink3);font-size:.86rem">Parallel in — all four bits are loaded at once, so there is no queue.</span>':
+      feed.map(function(b,i){
+        return '<span class="qb'+(i===qi?' next':'')+(i<qi?' used':'')+'">'+b+'</span>';}).join('');
+    $('#slOut',host).innerHTML=(type.slice(2)==='PO')?
+      '<b class="mono">'+reg.join('')+'</b> <span style="color:var(--ink3);font-size:.84rem">— all four pins at once</span>':
+      '<b class="mono">'+reg[3]+'</b> <span style="color:var(--ink3);font-size:.84rem">— only Q0 is wired out</span>';
+    $('#slN',host).textContent=pulses;
+    $('#slDesc',host).innerHTML=DESC[type];
+  }
+  var DESC={
+   SISO:'<b>Serial In, Serial Out.</b> One bit in per pulse, and only Q0 is connected to the outside. To get a 4-bit word out you need four more pulses after you put it in — eight in total. This is a delay line.',
+   SIPO:'<b>Serial In, Parallel Out.</b> One bit in per pulse, but all four Q pins are wired out, so after four pulses the whole word is available at once. <b>This is the serial-to-parallel translator.</b>',
+   PISO:'<b>Parallel In, Serial Out.</b> All four bits loaded in a single pulse, then shifted out one at a time through Q0. <b>This is the parallel-to-serial translator.</b>',
+   PIPO:'<b>Parallel In, Parallel Out.</b> In at once, out at once, and <b>no shifting at all</b> — keep pulsing and nothing moves. This is exactly what a plain storage register inside a CPU is.'};
+  function pulse(){
+    var predicted=$('#slP',host).value.replace(/[^01]/g,'');
+    var before=reg.slice(),next,held=false;
+    if(type.charAt(0)==='P'&&pulses===0){
+      next=feed.slice();                       /* parallel load: all four at once */
+    }else if(type==='PIPO'){
+      next=reg.slice();held=true;              /* a PIPO never shifts — it is a storage register */
+    }else{
+      var inBit=(type.charAt(0)==='P')?0:(qi<feed.length?feed[qi]:0);
+      next=[inBit,reg[0],reg[1],reg[2]];
+      if(type.charAt(0)!=='P'&&qi<feed.length)qi++;
+    }
+    reg=next;pulses++;
+    moved=-1;for(var i=0;i<4;i++)if(before[i]!==reg[i]){moved=i;break;}
+    render();
+    if(predicted.length===4){
+      var ok=(predicted===reg.join(''));
+      say($('#slFb',host),'<b>'+(ok?'Right.':'Not quite — it is '+reg.join('')+'.')+'</b> '+
+        (held?'Nothing moved, and nothing was ever going to. A <b>PIPO does not shift</b> — it loads in one pulse, holds, and presents all four bits. That is what a plain storage register inside a CPU is.':
+         (type.charAt(0)==='P'&&pulses===1?'A <b>parallel load</b> fills every flip-flop in a single pulse — compare that with the four pulses a serial load needs.':
+         'Everything shifted one place to the right, and '+(type.charAt(0)==='P'?'a 0':'the next queue bit')+
+         ' came in at Q3. The bit that was in Q0 fell off the end'+
+         (type==='SISO'?' — and on a SISO that falling-off <em>is</em> the output, one bit per pulse.':'.'))),ok);
+      $('#slP',host).value='';
+    }else{
+      $('#slFb',host).className='feedback';
+    }
+  }
+  host.innerHTML='<div class="drill"><h4>Shift register lab</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0 0 12px">Pick a type, predict the next state in the box, then pulse the clock and see whether you were right. Predicting <em>before</em> you press is the entire exercise — watching it happen teaches almost nothing.</p>'+
+    '<div class="tabs" id="slT"></div>'+
+    '<div class="feedback show good" id="slDesc" style="margin:0 0 16px"></div>'+
+    '<div class="two" style="gap:18px">'+
+      '<div><p class="mono" style="font-size:.74rem;color:var(--ink3);margin:0 0 6px">SERIAL INPUT QUEUE (next bit highlighted)</p>'+
+        '<div class="queue" id="slQ"></div>'+
+        '<p class="mono" style="font-size:.74rem;color:var(--ink3);margin:16px 0 6px">THE REGISTER</p>'+
+        '<div class="bits" id="slBits"></div>'+
+        '<p class="mono" style="font-size:.74rem;color:var(--ink3);margin:6px 0 6px">OUTPUT</p>'+
+        '<div id="slOut"></div></div>'+
+      '<div><p class="mono" style="font-size:.74rem;color:var(--ink3);margin:0 0 6px">PREDICT Q3 Q2 Q1 Q0 AFTER THE NEXT PULSE</p>'+
+        '<div class="inprow"><input id="slP" maxlength="4" placeholder="e.g. 1011" style="font-family:\'JetBrains Mono\',monospace;font-size:1.1rem;letter-spacing:.25em;width:7em" aria-label="predicted state"></div>'+
+        '<div class="btnrow"><button class="btn accent" id="slGo">⏭ Pulse the clock</button>'+
+          '<button class="btn ghost" id="slR">Reset</button></div>'+
+        '<p class="mono" style="font-size:.82rem;color:var(--ink2)">clock pulses so far: <b id="slN">0</b></p>'+
+        '<div class="feedback" id="slFb"></div></div>'+
+    '</div></div>';
+  tabs($('#slT',host),['SISO','SIPO','PISO','PIPO'],function(i){
+    type=['SISO','SIPO','PISO','PIPO'][i];
+    reg=[0,0,0,0];qi=0;pulses=0;moved=-1;
+    $('#slFb',host).className='feedback';
+    if($('#slP',host))$('#slP',host).value='';
+    render();
+  },1);
+  $('#slGo',host).addEventListener('click',pulse);
+  $('#slP',host).addEventListener('keydown',function(e){if(e.key==='Enter')pulse();});
+  $('#slR',host).addEventListener('click',function(){
+    reg=[0,0,0,0];qi=0;pulses=0;moved=-1;$('#slP',host).value='';
+    $('#slFb',host).className='feedback';render();});
+};
+
+/* ---- T6: order the fetch-decode-execute cycle ---- */
+var FDE=[
+ 'The program counter holds the address of the next instruction',
+ 'That address is copied from the PC into the MAR',
+ 'The address goes out on the address bus and the instruction comes back into the MDR',
+ 'The instruction is copied from the MDR into the instruction register, and the PC is incremented',
+ 'The control unit decodes the instruction in the IR',
+ 'The ALU executes it and the result is placed in the accumulator'
+];
+DRILLS.fdeOrder=function(host){
+  var place=FDE.map(function(){return null;}),picked=null,locked=false;
+  var shuffled=FDE.map(function(t,i){return {t:t,i:i};});
+  for(var k=shuffled.length-1;k>0;k--){var j=rnd(k+1),tmp=shuffled[k];shuffled[k]=shuffled[j];shuffled[j]=tmp;}
+  host.innerHTML='<div class="drill"><h4>Order the fetch–decode–execute cycle</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0 0 14px">Drag each step into its slot, or tap a step then tap a slot. This exact question appears on the paper almost every year, and the step people misplace is always the same one.</p>'+
+    '<p class="mono" style="font-size:.74rem;color:var(--ink3);margin:0 0 7px">THE STEPS, SHUFFLED</p>'+
+    '<div class="pool" id="foPool"></div>'+
+    '<p class="mono" style="font-size:.74rem;color:var(--ink3);margin:16px 0 7px">THE CYCLE, IN ORDER</p>'+
+    '<div class="slots" id="foSlots"></div>'+
+    '<div class="btnrow"><button class="btn accent" id="foCheck">Check the order</button>'+
+      '<button class="btn ghost" id="foReset">Reset</button></div>'+
+    '<div class="feedback" id="foFb"></div></div>';
+  function draw(){
+    var used={};place.forEach(function(p){if(p!==null)used[p]=true;});
+    $('#foPool',host).innerHTML='';
+    shuffled.forEach(function(s){
+      if(used[s.i])return;
+      var el=document.createElement('span');
+      el.className='chip';el.setAttribute('draggable','true');el.dataset.i=s.i;
+      el.textContent=s.t;
+      if(picked===s.i)el.style.boxShadow='0 0 0 3px rgba(155,34,53,.35)';
+      el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(s.i));picked=s.i;});
+      el.addEventListener('click',function(){if(locked)return;picked=(picked===s.i?null:s.i);draw();});
+      $('#foPool',host).appendChild(el);
+    });
+    if(!$('#foPool',host).children.length)
+      $('#foPool',host).innerHTML='<span style="color:var(--ink3);font-size:.86rem">All placed — press Check.</span>';
+    $('#foSlots',host).innerHTML=place.map(function(p,s){
+      return '<div class="slot'+(p!==null?' filled':'')+'" data-s="'+s+'"><span class="nu">'+(s+1)+'</span>'+
+        '<span class="txt">'+(p===null?'<span style="color:var(--ink3)">drop a step here</span>':esc(FDE[p]))+'</span>'+
+        (p!==null&&!locked?'<button class="x" type="button" aria-label="remove">✕</button>':'')+'</div>';
+    }).join('');
+    $$('.slot',$('#foSlots',host)).forEach(function(sl){
+      var s=parseInt(sl.getAttribute('data-s'),10);
+      sl.addEventListener('dragover',function(e){e.preventDefault();});
+      sl.addEventListener('drop',function(e){e.preventDefault();
+        var v=e.dataTransfer.getData('text/plain');if(v!=='')put(s,parseInt(v,10));});
+      sl.addEventListener('click',function(e){
+        if(locked)return;
+        if(e.target.classList.contains('x')){place[s]=null;draw();return;}
+        if(picked!==null)put(s,picked);
+      });
+    });
+  }
+  function put(s,i){
+    place.forEach(function(p,k){if(p===i)place[k]=null;});
+    place[s]=i;picked=null;draw();
+  }
+  $('#foCheck',host).addEventListener('click',function(){
+    var blank=0,wrong=0;
+    place.forEach(function(p){if(p===null)blank++;});
+    if(blank){say($('#foFb',host),'<b>'+blank+' slot'+(blank===1?'':'s')+' still empty.</b>',false);return;}
+    $$('.slot',$('#foSlots',host)).forEach(function(sl,s){
+      sl.classList.remove('ok','no');
+      if(place[s]===s)sl.classList.add('ok');else{sl.classList.add('no');wrong++;}
+    });
+    if(!wrong){locked=true;draw();
+      $$('.slot',$('#foSlots',host)).forEach(function(sl){sl.classList.add('ok');});
+      say($('#foFb',host),'<b>All six in order.</b> The step most people put in the wrong place is step 4 — <b>the PC is incremented during the fetch</b>, not at the end of the cycle. That matters because a jump instruction works by overwriting the PC during <em>execute</em>, and if the increment happened afterwards every jump in the machine would be wrong.',true);
+      return;}
+    say($('#foFb',host),'<b>'+(6-wrong)+' in the right place, '+wrong+' out of order.</b> The green ones are correct — leave them. Think about what has to physically exist before the next step can happen: an address before a fetch, an instruction before a decode, a decode before an execute.',false);
+  });
+  $('#foReset',host).addEventListener('click',function(){
+    place=FDE.map(function(){return null;});picked=null;locked=false;
+    $('#foFb',host).className='feedback';draw();});
+  draw();
+};
+
+/* ---- T7: base conversion and two's complement ---- */
+function toBase(n,b,pad){
+  var s=(n>>>0).toString(b).toUpperCase();
+  while(pad&&s.length<pad)s='0'+s;
+  return s;
+}
+function twos8(n){ /* n negative */ return toBase((256+n)&255,2,8); }
+function readTwos8(bits){
+  var v=parseInt(bits,2);
+  return (v&128)?v-256:v;
+}
+DRILLS.baseDrill=function(host){
+  var kinds=['d2b','d2h','d2o','b2d','h2d','b2h','neg2c','read2c'];
+  TypeDrill(host,{title:'Conversion drill',
+    blurb:'A fresh question every time. Do the working on paper — division remainders for the way down, place values for the way back — and only then type the answer. Getting these instantly right is the cheapest set of marks on either paper.',
+    ph:'answer',
+    same:function(v,c){
+      var a=String(v).trim().toUpperCase().replace(/[\s_]/g,'').replace(/^0X/,'').replace(/^0B/,'');
+      var want=String(c.a).toUpperCase();
+      if(c.strict)return a===want;
+      if(!a)return false;
+      var pa=parseInt(a,c.base||10),pw=parseInt(want,c.base||10);
+      if(isNaN(pa)||isNaN(pw))return a===want;
+      return pa===pw;
+    },
+    gen:function(){
+      var k=pick(kinds),d,bits,n;
+      if(k==='d2b'){d=10+rnd(240);
+        return {q:'Convert <b class="mono">'+d+'</b> from <b>decimal to binary</b>.',a:toBase(d,2),base:2,
+          e:'Divide by 2 over and over and read the remainders from the bottom up: '+d+' = '+toBase(d,2)+
+            '₂. Check it by adding the place values back together.'};}
+      if(k==='d2h'){d=20+rnd(2000);
+        return {q:'Convert <b class="mono">'+d+'</b> from <b>decimal to hexadecimal</b>.',a:toBase(d,16),base:16,
+          e:d+' = '+toBase(d,16)+'₁₆. Divide by 16 and read the remainders upwards, writing 10–15 as A–F. Or go via binary and group the bits in fours.'};}
+      if(k==='d2o'){d=20+rnd(500);
+        return {q:'Convert <b class="mono">'+d+'</b> from <b>decimal to octal</b>.',a:toBase(d,8),base:8,
+          e:d+' = '+toBase(d,8)+'₈. Divide by 8, remainders upwards — or write it in binary and group the bits in threes.'};}
+      if(k==='b2d'){d=10+rnd(240);bits=toBase(d,2,8);
+        return {q:'Convert <b class="mono">'+bits+'</b> from <b>binary to decimal</b>.',a:String(d),base:10,
+          e:'Write the place values 128 64 32 16 8 4 2 1 above the bits and add the ones that are set: that gives '+d+'.'};}
+      if(k==='h2d'){d=30+rnd(4000);
+        return {q:'Convert <b class="mono">'+toBase(d,16)+'</b> from <b>hexadecimal to decimal</b>.',a:String(d),base:10,
+          e:toBase(d,16)+'₁₆ = '+d+'. Multiply each digit by its place value (…256, 16, 1) and add, remembering A = 10 through F = 15.'};}
+      if(k==='b2h'){d=100+rnd(900);bits=toBase(d,2,12);
+        return {q:'Convert <b class="mono">'+bits+'</b> from <b>binary to hexadecimal</b>.',a:toBase(d,16),base:16,
+          e:'Group the bits in fours from the right — '+bits.slice(0,4)+' '+bits.slice(4,8)+' '+bits.slice(8)+
+            ' — and convert each group on its own: '+toBase(d,16)+'₁₆. Never route this through decimal.'};}
+      if(k==='neg2c'){n=-(1+rnd(120));
+        return {q:'Write <b class="mono">'+n+'</b> as an <b>8-bit two’s complement</b> number. Give exactly eight bits.',
+          a:twos8(n),strict:true,
+          e:'Start with +'+(-n)+' = '+toBase(-n,2,8)+'. Flip every bit, then add 1, and you get '+twos8(n)+
+            '. The leading 1 tells you it is negative.'};}
+      n=-(1+rnd(120));bits=twos8(n);
+      return {q:'The 8-bit <b>two’s complement</b> number <b class="mono">'+bits+
+        '</b> represents which decimal value? (Include the minus sign.)',a:String(n),strict:true,
+        e:'The leading bit is 1, so it is negative. Flip and add 1 again: that gives '+(-n)+', so the value is '+n+
+          '. Reading it as a plain binary number would have given '+parseInt(bits,2)+', which is the classic mistake.'};
+    }});
+};
+
+/* ---- T9: trace table fill (answers computed with the Topic 9 interpreter) ---- */
+var TRACES=[
+ {n:'Swap two values',inp:'7, 3',
+  src:'DECLARE a, b, t\nREAD a\nREAD b\nt <- a\na <- b\nb <- t\nWRITE a\nWRITE b',
+  order:['a','b','t'],
+  rows:[{ln:1,ch:['a'],v:['7','',''],o:null},{ln:2,ch:['b'],v:['7','3',''],o:null},
+        {ln:3,ch:['t'],v:['7','3','7'],o:null},{ln:4,ch:['a'],v:['3','3','7'],o:null},
+        {ln:5,ch:['b'],v:['3','7','7'],o:null},{ln:6,ch:[],v:['3','7','7'],o:'3'},
+        {ln:7,ch:[],v:['3','7','7'],o:'7'}],
+  note:'Seven rows for six lines of code, because two of them produce output. Look at row 4: the moment <span class="mono">a &lt;- b</span> runs, the original 7 would have been gone for ever if <span class="mono">t</span> had not been holding it. That is why a swap needs three statements and not two.'},
+ {n:'Reverse the digits',inp:'472',
+  src:'DECLARE num, digit, rev\nREAD num\nrev <- 0\nWHILE num > 0 DO\n   digit <- num MOD 10\n   rev <- rev * 10 + digit\n   num <- num DIV 10\nENDWHILE\nWRITE rev',
+  order:['num','digit','rev'],
+  rows:[{ln:1,ch:['num'],v:['472','',''],o:null},{ln:2,ch:['rev'],v:['472','','0'],o:null},
+        {ln:4,ch:['digit'],v:['472','2','0'],o:null},{ln:5,ch:['rev'],v:['472','2','2'],o:null},
+        {ln:6,ch:['num'],v:['47','2','2'],o:null},{ln:4,ch:['digit'],v:['47','7','2'],o:null},
+        {ln:5,ch:['rev'],v:['47','7','27'],o:null},{ln:6,ch:['num'],v:['4','7','27'],o:null},
+        {ln:4,ch:['digit'],v:['4','4','27'],o:null},{ln:5,ch:['rev'],v:['4','4','274'],o:null},
+        {ln:6,ch:['num'],v:['0','4','274'],o:null},{ln:8,ch:[],v:['0','4','274'],o:'274'}],
+  note:'Three passes of the loop, three rows each. <span class="mono">MOD 10</span> peels the last digit off and <span class="mono">DIV 10</span> throws it away — that pair is the standard way to take a number apart, and it is worth recognising on sight. Notice the loop ends when <span class="mono">num</span> hits 0, not when it hits 1.'}
+];
+DRILLS.traceFill=function(host){
+  var cur=0;
+  function build(){
+    var T=TRACES[cur];
+    var h='<table class="tt"><thead><tr><th>Line</th>'+
+      T.order.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'<th>OUTPUT</th></tr></thead><tbody>';
+    T.rows.forEach(function(row,ri){
+      h+='<tr><td class="mono" style="color:var(--ink3)">'+(row.ln+1)+'</td>';
+      T.order.forEach(function(c,ci){
+        if(row.ch.indexOf(c)>=0)
+          h+='<td><input data-r="'+ri+'" data-c="'+ci+'" aria-label="'+esc(c)+' at step '+(ri+1)+'"></td>';
+        else if(row.v[ci]!=='')h+='<td style="color:var(--ink3)">'+esc(row.v[ci])+'</td>';
+        else h+='<td></td>';
+      });
+      if(row.o!==null)h+='<td><input data-r="'+ri+'" data-c="out" style="width:6.4em" aria-label="output at step '+(ri+1)+'"></td>';
+      else h+='<td style="color:var(--line)">·</td>';
+      h+='</tr>';
+    });
+    $('#tfTable',host).innerHTML=h+'</tbody></table>';
+    $('#tfCode',host).innerHTML=codeHTML(T.src,-1,null);
+    $('#tfIn',host).textContent='Input value'+(T.inp.indexOf(',')>=0?'s':'')+': '+T.inp;
+    $('#tfFb',host).className='feedback';
+  }
+  function want(r,c){var row=TRACES[cur].rows[r];return c==='out'?row.o:row.v[parseInt(c,10)];}
+  function same(a,b){
+    var x=String(a).trim(),y=String(b).trim();
+    if(x===''||y==='')return false;
+    var nx=parseFloat(x),ny=parseFloat(y);
+    if(!isNaN(nx)&&!isNaN(ny)&&/^-?[\d.]+$/.test(x)&&/^-?[\d.]+$/.test(y))return Math.abs(nx-ny)<1e-9;
+    return x.toUpperCase()===y.toUpperCase();
+  }
+  host.innerHTML='<div class="drill"><h4>Trace table trainer</h4>'+
+    '<p style="font-size:.92rem;color:var(--ink2);margin:0 0 12px">Fill the white boxes. Grey values are carried over from the row above — check them anyway, because carrying values across is rule three and it is where rows go missing.</p>'+
+    '<div class="tabs" id="tfSel"></div>'+
+    '<div class="two" style="gap:18px">'+
+      '<div><div class="code" id="tfCode"></div>'+
+        '<p class="mono" style="font-size:.84rem;color:var(--ink2);margin-top:10px" id="tfIn"></p></div>'+
+      '<div class="scroll"><div id="tfTable"></div></div>'+
+    '</div>'+
+    '<div class="btnrow"><button class="btn accent" id="tfCheck">Check my table</button>'+
+      '<button class="btn ghost" id="tfOne">Fill one for me</button>'+
+      '<button class="btn ghost" id="tfClear">Clear</button></div>'+
+    '<div class="feedback" id="tfFb"></div></div>';
+  $('#tfCheck',host).addEventListener('click',function(){
+    var ins=$$('#tfTable input',host),right=0,wrong=0,blank=0,first=null;
+    ins.forEach(function(el){
+      el.parentNode.className='';
+      var v=el.value.trim();
+      if(v===''){blank++;if(!first)first=el;return;}
+      if(same(v,want(parseInt(el.dataset.r,10),el.dataset.c))){right++;el.parentNode.className='ok';}
+      else{wrong++;el.parentNode.className='no';if(!first)first=el;}
+    });
+    if(blank&&!wrong){say($('#tfFb',host),'<b>'+right+' right so far, '+blank+' to go.</b> Everything you have filled is correct.',false);return;}
+    if(!wrong&&!blank){
+      say($('#tfFb',host),'<b>Perfect — all '+right+' cells.</b> '+TRACES[cur].note,true);
+      markTabDone($('#tfSel',host),cur);return;}
+    var msg='';
+    if(first&&first.parentNode.className==='no'){
+      var r=parseInt(first.dataset.r,10),row=TRACES[cur].rows[r];
+      msg=' The first wrong one is row '+(r+1)+', which came from line '+(row.ln+1)+
+        '. Do that single line again using the values in the row above it — do not work forward from what you expect the answer to be.';
+    }
+    say($('#tfFb',host),'<b>'+right+' right, '+wrong+' wrong'+(blank?', '+blank+' empty':'')+'.</b>'+msg,false);
+    if(first&&first.focus)first.focus();
+  });
+  $('#tfOne',host).addEventListener('click',function(){
+    var ins=$$('#tfTable input',host),i;
+    for(i=0;i<ins.length;i++)if(ins[i].value.trim()===''){
+      ins[i].value=want(parseInt(ins[i].dataset.r,10),ins[i].dataset.c);
+      ins[i].parentNode.className='ok';
+      say($('#tfFb',host),'<b>Filled one in.</b> Look at which line that row came from and do the next one the same way.',true);return;}
+    say($('#tfFb',host),'Nothing left blank — press <b>Check my table</b>.',true);
+  });
+  $('#tfClear',host).addEventListener('click',build);
+  tabs($('#tfSel',host),TRACES.map(function(t){return t.n;}),function(i){cur=i;build();});
+};
+
+/* ==================================================================
+   PAPER 1 PRACTICE — 30 questions, every topic mixed
+   ================================================================== */
+var P1=[
+ {t:'t7',q:'What is <span class="mono">10110110</span> in binary as a decimal number?',
+  o:['174','182','186','218'],a:1,
+  e:'128 + 32 + 16 + 4 + 2 = 182. Write the place values above the bits first — doing it in your head is exactly where this mark goes missing.'},
+ {t:'t4',q:'Which flip-flop has <b>no invalid input combination</b>?',
+  o:['SR','D','JK','All of them have one'],a:1,
+  e:'The D flip-flop has a single data input, so there is nothing to contradict. The SR has the forbidden 1-1 state, and the JK turns that same combination into a useful toggle.'},
+ {t:'t2',q:'A NOR gate outputs 1 in exactly one situation. Which?',
+  o:['When all inputs are 1','When all inputs are 0','When the inputs differ','When the inputs are the same'],a:1,
+  e:'NOR is NOT-OR. OR gives 0 only when everything is 0, so NOR gives 1 only there.'},
+ {t:'t6',q:'The <b>width</b> of the address bus determines:',
+  o:['How fast data can be transferred','How much memory the CPU can address','How many instructions the CPU understands','The size of the cache'],a:1,
+  e:'An n-bit address bus can name 2ⁿ locations, which is why a 32-bit address bus tops out at about 4 GB. The <em>data</em> bus width is what affects how much moves per transfer.'},
+ {t:'t1',q:'Which of these is <b>volatile</b>?',
+  o:['ROM','Cache','An SSD','A DVD'],a:1,
+  e:'Cache is fast volatile memory sitting close to the CPU. Only RAM, cache and registers are volatile — everything else keeps its contents without power.'},
+ {t:'t9',q:'An algorithm that never terminates breaks which required property?',
+  o:['Precision','Unambiguity','Finiteness','Logical sequence'],a:2,
+  e:'An algorithm must be finite — it has to stop. Something that never stops is a hang, not an algorithm.'},
+ {t:'t3',q:'A 16-to-1 multiplexer needs how many select lines?',
+  o:['2','4','8','16'],a:1,
+  e:'2⁴ = 16, so four select lines. The rule 2ⁿ data inputs ↔ n select lines answers every MUX pin question.'},
+ {t:'t5',q:'A <b>PISO</b> shift register is used to:',
+  o:['Convert serial data to parallel','Convert parallel data to serial','Store data without shifting it','Count clock pulses'],a:1,
+  e:'Parallel In, Serial Out. Read the four letters. SIPO is the one that goes the other way.'},
+ {t:'t2',q:'Which pair of gates are described as <b>universal</b>?',
+  o:['AND and OR','NAND and NOR','XOR and XNOR','NOT and AND'],a:1,
+  e:'Any circuit at all can be built from NAND alone, or from NOR alone. That is why real integrated circuits are mostly NAND.'},
+ {t:'t6',q:'During the <b>execute</b> stage, the result produced by the ALU is normally placed in:',
+  o:['The program counter','The memory address register','The accumulator','The instruction register'],a:2,
+  e:'The accumulator is the ALU’s working register. The PC holds the next address, the MAR holds the address being accessed and the IR holds the instruction being decoded.'},
+ {t:'t4',q:'A <b>latch</b> differs from a flip-flop because a latch is:',
+  o:['Edge-triggered','Level-triggered','Unable to store anything','Always made from NAND gates'],a:1,
+  e:'A latch follows its input for as long as the enable is high. A flip-flop changes only at the instant of a clock edge, which is what master-slave construction gives you.'},
+ {t:'t7',q:'In IEEE 754 single precision, the exponent is stored with a bias of:',
+  o:['64','127','128','255'],a:1,
+  e:'Bias 127 for single precision, so you store (exponent + 127). The bias lets negative exponents be held without a second sign bit, and keeps the encoded values in order.'},
+ {t:'t1',q:'An EPROM is erased using:',
+  o:['An electrical signal','Ultraviolet light','A magnet','Heat'],a:1,
+  e:'EPROM — ultraviolet through the little window. EEPROM is the electrically erasable one, and flash is EEPROM erased in blocks.'},
+ {t:'t3',q:'The <b>CARRY</b> output of a half adder is produced by which gate?',
+  o:['XOR','AND','OR','NAND'],a:1,
+  e:'CARRY = A · B, and SUM = A ⊕ B. Learn those two equations together as a pair.'},
+ {t:'t9',q:'On a flowchart, a diamond must have:',
+  o:['One arrow leaving it','Exactly two arrows leaving it, both labelled','Three arrows leaving it','No arrows leaving it'],a:1,
+  e:'A decision is a question with two answers, and both exits must be labelled YES and NO. A diamond with one exit should have been a rectangle.'},
+ {t:'t5',q:'Loading 8 bits into a <b>SISO</b> register requires how many clock pulses?',
+  o:['1','2','4','8'],a:3,
+  e:'One pulse per bit for a serial load. A parallel load would take a single pulse — that is the whole pins-versus-time trade-off.'},
+ {t:'t2',q:'A truth table for a circuit with <b>4 inputs</b> has how many rows?',
+  o:['8','12','16','32'],a:2,
+  e:'2⁴ = 16. Write the inputs in binary counting order and you will not miss one.'},
+ {t:'t6',q:'The instruction <span class="mono">LOAD #5</span> uses which addressing mode?',
+  o:['Direct','Immediate','Indirect','Relative'],a:1,
+  e:'The hash means the number itself is the operand, so it loads 5. Without it, <span class="mono">LOAD 5</span> is direct and loads whatever is stored at address 5.'},
+ {t:'t4',q:'A JK flip-flop has J = 0 and K = 1 at the clock edge. The output Q:',
+  o:['Is set to 1','Is reset to 0','Toggles','Becomes invalid'],a:1,
+  e:'J = 0, K = 1 resets. The JK behaves like an SR for three of its four combinations and toggles on the fourth.'},
+ {t:'t1',q:'Which of these has the <b>fastest</b> access time?',
+  o:['Cache','Registers','RAM','Solid-state drive'],a:1,
+  e:'Registers sit inside the CPU itself. Going down the hierarchy — registers, cache, RAM, SSD, disk, tape — things get slower, bigger and cheaper per byte.'},
+ {t:'t3',q:'A decoder has 3 input lines. How many outputs does it have?',
+  o:['3','6','8','9'],a:2,
+  e:'2³ = 8 outputs, with exactly one active at a time. An encoder runs the same rule backwards.'},
+ {t:'t7',q:'Extended ASCII uses 8 bits per character, so it can represent:',
+  o:['128 characters','256 characters','512 characters','1024 characters'],a:1,
+  e:'2⁸ = 256. Standard ASCII is 7 bits and 128 characters; Unicode goes far beyond both.'},
+ {t:'t9',q:'&ldquo;The system must be available 99.9% of the time.&rdquo; This is:',
+  o:['A functional requirement','A non-functional requirement','An algorithm','A test case'],a:1,
+  e:'It describes how <em>well</em> the system works, not what it does. Availability, speed, security, usability and portability are all non-functional.'},
+ {t:'t5',q:'Shifting a binary number one place to the <b>left</b> has the effect of:',
+  o:['Dividing it by 2','Multiplying it by 2','Adding 1 to it','Reversing its bits'],a:1,
+  e:'Left multiplies by 2, right divides by 2. That is why shift registers turn up inside multiplier circuits.'},
+ {t:'t2',q:'<span class="mono">A′B</span> means:',
+  o:['NOT (A AND B)','(NOT A) AND B','NOT A, then NOT B','A OR NOT B'],a:1,
+  e:'The prime applies only to the A immediately before it, so this is (NOT A) AND B. <span class="mono">(AB)′</span> — with the brackets — is the other one, NOT (A AND B), and the two are completely different functions.'},
+ {t:'t6',q:'<b>Spatial locality</b>, one of the reasons cache works, means that:',
+  o:['Data used recently will probably be used again soon','Data stored near recently used data will probably be needed soon','Cache is physically near the CPU','Programs run in a fixed area of memory'],a:1,
+  e:'Spatial is about neighbours; <b>temporal</b> locality is the one about using the same thing again soon. Cache bets on both at once.'},
+ {t:'t1',q:'1 KB is equal to:',
+  o:['1000 bytes','1024 bytes','1000 bits','1024 bits'],a:1,
+  e:'1024 bytes — 2¹⁰. This is why a drive sold as 500 GB shows up as roughly 465: the maker counted in powers of ten and the operating system counts in powers of two.'},
+ {t:'t4',q:'The <span class="mono">PRE′</span> and <span class="mono">CLR′</span> pins on a flip-flop are:',
+  o:['Synchronous — they act on the next clock edge','Asynchronous — they act immediately and override the clock','Only used for testing','Another name for J and K'],a:1,
+  e:'Asynchronous, and active low, which is what the prime mark means. They ignore the clock completely — that is the point of them.'},
+ {t:'t3',q:'What does the <b>VALID</b> output of a priority encoder tell you?',
+  o:['That the output code is the highest possible','That at least one input is currently active','That two inputs are active at once','That the encoder is powered on'],a:1,
+  e:'Without it, all-zeros on the output is ambiguous — it could mean &ldquo;input 0 is active&rdquo; or &ldquo;nothing is active&rdquo;. VALID resolves that. The <em>priority</em> part is what handles two at once.'},
+ {t:'t3b',q:'Which digit lights <b>every one</b> of the seven segments?',
+  o:['0','6','8','9'],a:2,
+  e:'8 lights all seven, which is why its row in the lab grid has no dots at all. 0 leaves g off, 6 leaves b off and 9 leaves e off.'},
+ {t:'t3b',q:'In the microwave-clock lab, why must the second stage use <b>NOR</b> gates rather than OR?',
+  o:['NOR gates are cheaper','A NOR outputs 1 only when every input is 0, so the bar lights only when no number wants it off','OR gates cannot take four inputs','It makes no difference'],a:1,
+  e:'The dots mean &ldquo;turn this bar off&rdquo;. A NOR gives 1 only when none of its inputs is active, which is exactly &ldquo;no number wants this bar off, so light it&rdquo;. An OR would invert the whole display.'},
+ {t:'t5',q:'In which counter do all the outputs change at the same time?',
+  o:['The ripple counter','The asynchronous counter','The synchronous counter','They all change at the same time'],a:2,
+  e:'A synchronous counter drives every flip-flop from one shared clock, so there are no accumulating gate delays and no glitches. A ripple counter clocks each stage from the one before, and the delays add up.'}
+];
+
+function Quiz(cfg){
+  var pool=[],at=0,sel=[],score=0,perm=[];
+  function begin(ix){
+    pool=ix.slice();at=0;sel=pool.map(function(){return -1;});score=0;
+    perm=pool.map(function(qi){return shuffleOpts(cfg.bank[qi]);});
+    cfg.intro.classList.add('hide');cfg.done.classList.add('hide');
+    cfg.run.classList.remove('hide');cfg.revBox.innerHTML='';
+    draw();
+  }
+  function draw(){
+    var q=cfg.bank[pool[at]];
+    cfg.pos.textContent='Question '+(at+1)+' of '+pool.length;
+    cfg.score.textContent=score+' correct';
+    cfg.meter.style.width=(at/pool.length*100)+'%';
+    cfg.card.innerHTML='<div class="qpart">'+esc(TMAP[q.t].tab.toUpperCase())+'</div>'+
+      '<div class="qtext">'+q.q+'</div>'+
+      (q.code?'<div class="code" style="margin-bottom:14px">'+codeHTML(q.code,-1,null)+'</div>':'')+
+      '<div class="opts">'+perm[at].o.map(function(o,k){
+        return '<button class="opt" type="button" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+o+'</span></button>';
+      }).join('')+'</div><div id="qx"></div>';
+    $$('.opt',cfg.card).forEach(function(b){
+      b.addEventListener('click',function(){answer(parseInt(b.getAttribute('data-k'),10));});});
+  }
+  function answer(k){
+    var q=cfg.bank[pool[at]],orig=perm[at].ord[k],ok=(orig===q.a);
+    sel[at]=orig;if(ok)score++;
+    $$('.opt',cfg.card).forEach(function(b,ix){
+      b.disabled=true;
+      if(ix===perm[at].a)b.classList.add('right');else if(ix===k)b.classList.add('wrong');});
+    cfg.score.textContent=score+' correct';
+    $('#qx',cfg.card).innerHTML='<div class="expl"><b>'+(ok?'Correct.':'Not this time — the answer is '+'ABCD'[perm[at].a]+'.')+'</b> '+q.e+'</div>'+
+      '<div class="btnrow"><button class="btn accent" type="button" id="qn">'+(at===pool.length-1?'See my results':'Next question')+'</button></div>';
+    $('#qn',cfg.card).addEventListener('click',function(){
+      if(at===pool.length-1)finish();else{at++;draw();}});
+    $('#qn',cfg.card).focus();
+  }
+  function finish(){
+    cfg.run.classList.add('hide');cfg.done.classList.remove('hide');
+    var pc=Math.round(score/pool.length*100);
+    cfg.final.textContent=score+' / '+pool.length;
+    cfg.grade.textContent=pc+'% · '+(pc>=90?'Grade I territory':pc>=80?'Grade II territory':pc>=70?'Grade III territory':pc>=60?'Grade IV territory':pc>=50?'Grade V territory':'Not there yet');
+    cfg.msg.textContent=
+      pc>=90?'That is exam-ready across the whole module. Spend the week on Paper 2 technique — diagrams, working out, mark allocation — because the knowledge is clearly there.':
+      pc>=70?'Good. The breakdown below shows exactly which topics are costing you. Two of them, done properly, and you are in a different grade band.':
+      pc>=50?'The foundation is there and there is a week left, which is enough. Take the two weakest bars below, redo those drills, then take this paper again.':
+      'Do not panic and do not reread everything. Take the single weakest topic below, do its drill until the streak counter reaches ten, then come back and take this again. One topic at a time.';
+    var tot={},got={};
+    pool.forEach(function(qi,ix){
+      var t=cfg.bank[qi].t;tot[t]=(tot[t]||0)+1;
+      if(sel[ix]===cfg.bank[qi].a)got[t]=(got[t]||0)+1;});
+    cfg.brk.innerHTML=TOPICS.filter(function(t){return tot[t.k];}).map(function(t){
+      var n=tot[t.k],g=got[t.k]||0,p=Math.round(g/n*100);
+      var col=p>=70?'var(--mint)':p>=50?'var(--amber)':'var(--red)';
+      return '<div class="maprow"><span class="nm">'+esc(t.title)+'</span>'+
+        '<span class="bar"><i style="width:'+Math.max(p,4)+'%;background:'+col+'"></i></span>'+
+        '<span class="sc">'+g+'/'+n+'</span>'+
+        (p<70?'<a href="#revise" data-go="'+t.k+'">drill →</a>':'<span class="vd ok">OK</span>')+'</div>';
+    }).join('');
+    $$('a[data-go]',cfg.brk).forEach(function(a){
+      a.addEventListener('click',function(e){e.preventDefault();openTopic(a.getAttribute('data-go'));});});
+    var missed=pool.filter(function(qi,ix){return sel[ix]!==cfg.bank[qi].a;});
+    cfg.retry.disabled=!missed.length;
+    cfg.retry.textContent=missed.length?('Retry only what I missed ('+missed.length+')'):'Nothing missed';
+    cfg.retry.onclick=function(){if(missed.length)begin(missed);};
+    cfg.rev.onclick=function(){
+      if(cfg.revBox.innerHTML){cfg.revBox.innerHTML='';return;}
+      cfg.revBox.innerHTML='<h3 style="margin:22px 0 12px">Every question, with the answer</h3>'+
+        pool.map(function(qi,ix){
+          var q=cfg.bank[qi],ok=sel[ix]===q.a;
+          return '<div class="rev" style="border-left:4px solid '+(ok?'var(--mint)':'var(--red)')+'">'+
+            '<div class="qpart">'+esc(TMAP[q.t].tab.toUpperCase())+' · Q'+(ix+1)+'</div>'+
+            '<div class="qq">'+q.q+'</div><div class="ln2">'+
+            (ok?'':'<span style="color:#8E2A17">You chose: '+(sel[ix]>=0?q.o[sel[ix]]:'nothing')+'</span><br>')+
+            '<b style="color:#0B5F50">Answer: '+q.o[q.a]+'</b><br>'+q.e+'</div></div>';
+        }).join('');
+      if(cfg.revBox.scrollIntoView)cfg.revBox.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  }
+  cfg.start.addEventListener('click',function(){begin(cfg.bank.map(function(_,i){return i;}));});
+  cfg.all.addEventListener('click',function(){begin(cfg.bank.map(function(_,i){return i;}));});
+  cfg.quit.addEventListener('click',function(){
+    if(at===0&&sel[0]===-1){cfg.run.classList.add('hide');cfg.intro.classList.remove('hide');return;}
+    pool=pool.slice(0,at+(sel[at]>=0?1:0));sel=sel.slice(0,pool.length);
+    if(!pool.length){cfg.run.classList.add('hide');cfg.intro.classList.remove('hide');return;}
+    finish();});
+}
+function initPaper1(){
+  Quiz({bank:P1,intro:$('#p1Intro'),run:$('#p1Run'),done:$('#p1Done'),card:$('#p1Card'),
+    pos:$('#p1Pos'),meter:$('#p1Meter'),score:$('#p1Score'),final:$('#p1Final'),grade:$('#p1Grade'),
+    msg:$('#p1Msg'),brk:$('#p1Break'),retry:$('#p1Retry'),all:$('#p1All'),rev:$('#p1Rev'),
+    revBox:$('#p1RevBox'),start:$('#p1Start'),quit:$('#p1Quit')});
+}
+
+/* ==================================================================
+   PAPER 2 TASKS — 6 tasks, 60 marks, done on paper
+   ================================================================== */
+var P2=[
+ {t:'t1',n:'Task 1',m:8,title:'Storing the scripts',
+  body:'<p>A college scans every examination script so it can keep a digital copy. Each scanned page is <b>2 MB</b>. '+
+    'There are <b>450 candidates</b> and each script is <b>6 pages</b> long.</p>'+
+    '<ul style="color:var(--ink2);margin:10px 0 0;padding-left:20px">'+
+    '<li><b>(a)</b> Calculate the total storage needed, giving your answer in gigabytes. Show all working. <span class="marks">[3]</span></li>'+
+    '<li><b>(b)</b> Recommend a suitable storage medium and justify your choice with two reasons. <span class="marks">[3]</span></li>'+
+    '<li><b>(c)</b> Explain why volatile memory would not be suitable for this. <span class="marks">[2]</span></li></ul>',
+  ans:'<p><b>(a)</b> <span class="mono">450 × 6 = 2700 pages</span> &nbsp;[1]<br>'+
+    '<span class="mono">2700 × 2 MB = 5400 MB</span> &nbsp;[1]<br>'+
+    '<span class="mono">5400 ÷ 1024 = 5.27 GB</span> (to 2 d.p.) &nbsp;[1]</p>'+
+    '<p style="color:var(--ink2);font-size:.9rem">Accept 5.4 GB if the candidate divides by 1000 <em>and says so</em> — but the 1024 version is the one to teach, '+
+    'and a bare answer with no working scores 1 of the 3.</p>'+
+    '<p><b>(b)</b> Any sensible medium with two justifications, for example a <b>hard disk or SSD</b> &nbsp;[1] because it is '+
+    '<b>non-volatile</b> so the scripts survive a power cut &nbsp;[1] and it has <b>ample capacity and direct access</b> so any '+
+    'script can be retrieved quickly &nbsp;[1]. Optical disc with a durability/archive justification is equally acceptable.</p>'+
+    '<p><b>(c)</b> Volatile memory <b>loses its contents when power is removed</b> &nbsp;[1], so the scripts would be destroyed '+
+    'by any shutdown or power failure, and these must be kept for years &nbsp;[1].</p>',
+  trap:'The commonest loss here is (a) with the answer only. Three marks, three lines of working — pages, megabytes, gigabytes. '+
+    'The second commonest is (b) answered with a brand or a device but no <em>reasons</em>: "an external hard drive" on its own is one mark out of three.'},
+
+ {t:'t2',n:'Task 2',m:10,title:'From table to circuit',
+  body:'<p>A circuit has three inputs A, B and C. The output F is 1 whenever <b>two or more</b> of the inputs are 1.</p>'+
+    '<ul style="color:var(--ink2);margin:10px 0 0;padding-left:20px">'+
+    '<li><b>(a)</b> Draw the complete truth table. <span class="marks">[3]</span></li>'+
+    '<li><b>(b)</b> Write the sum-of-products expression for F. <span class="marks">[4]</span></li>'+
+    '<li><b>(c)</b> Draw the logic circuit for your expression. <span class="marks">[3]</span></li></ul>',
+  ans:'<p><b>(a)</b> Eight rows in binary counting order &nbsp;[1 for all eight rows present and in order]:</p>'+
+    '<div class="scroll"><table class="tt"><thead><tr><th>A</th><th>B</th><th>C</th><th>F</th></tr></thead><tbody>'+
+    '<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>'+
+    '<tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td class="out">1</td></tr>'+
+    '<tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td class="out">1</td></tr>'+
+    '<tr><td>1</td><td>1</td><td>0</td><td class="out">1</td></tr><tr><td>1</td><td>1</td><td>1</td><td class="out">1</td></tr>'+
+    '</tbody></table></div><p style="font-size:.9rem;color:var(--ink2)">[2 more for the output column correct — four 1s in exactly those rows]</p>'+
+    '<p><b>(b)</b> One AND term per row that outputs 1, primed where the input is 0 &nbsp;[1 per correct term, 4 total]:</p>'+
+    '<p class="mono" style="font-size:1.02rem">F = A′·B·C &nbsp;+&nbsp; A·B′·C &nbsp;+&nbsp; A·B·C′ &nbsp;+&nbsp; A·B·C</p>'+
+    '<p style="font-size:.9rem;color:var(--ink2)">If a candidate also simplifies to <span class="mono">F = A·B + B·C + A·C</span> '+
+    'that is correct and worth full credit — but it is <b>not required</b>, and no Karnaugh map is needed anywhere in this syllabus.</p>'+
+    '<p><b>(c)</b> Three inverters where needed &nbsp;[1], four 3-input AND gates &nbsp;[1], one 4-input OR gate collecting them '+
+    'with every input and output labelled &nbsp;[1]. A circuit drawn from the simplified expression (three 2-input ANDs into one '+
+    '3-input OR) is equally acceptable.</p>',
+  trap:'Marks go missing in (b) for priming the wrong literals — remember <b>1 is plain, 0 is primed</b>, which is the opposite of '+
+    'what most people guess the first time. In (c) they go missing for unlabelled gates. Five seconds of labelling, one mark.'},
+
+ {t:'t4',n:'Task 3',m:10,title:'Latch, flip-flop, and the clock',
+  body:'<p>A D latch and a positive-edge-triggered D flip-flop are given <b>exactly the same</b> D input and the same clock.</p>'+
+    '<ul style="color:var(--ink2);margin:10px 0 0;padding-left:20px">'+
+    '<li><b>(a)</b> State two differences between a latch and a flip-flop. <span class="marks">[2]</span></li>'+
+    '<li><b>(b)</b> Explain, with reference to the clock, why their outputs differ even though their inputs are identical. <span class="marks">[4]</span></li>'+
+    '<li><b>(c)</b> Draw the characteristic table for a JK flip-flop and explain why the JK was developed. <span class="marks">[4]</span></li></ul>',
+  ans:'<p><b>(a)</b> Any two, one mark each: a latch is <b>level-triggered</b> and a flip-flop is <b>edge-triggered</b>; '+
+    'a latch responds for the <b>whole time</b> the enable is high whereas a flip-flop responds only at <b>one instant</b>; '+
+    'a flip-flop is built as a <b>master-slave</b> pair of latches.</p>'+
+    '<p><b>(b)</b> The latch is <b>transparent</b> while the clock is high &nbsp;[1], so every change on D passes straight through '+
+    'to Q during that period &nbsp;[1]. The flip-flop samples D <b>only at the rising edge</b> &nbsp;[1], so changes that happen '+
+    'between edges are ignored entirely and Q holds its value until the next edge &nbsp;[1].</p>'+
+    '<p><b>(c)</b> [2 for the table, 2 for the explanation]</p>'+
+    '<div class="scroll"><table class="tt"><thead><tr><th>J</th><th>K</th><th>Q next</th><th class="l">Effect</th></tr></thead><tbody>'+
+    '<tr><td>0</td><td>0</td><td class="out">Q</td><td class="l">no change (hold)</td></tr>'+
+    '<tr><td>0</td><td>1</td><td class="out">0</td><td class="l">reset</td></tr>'+
+    '<tr><td>1</td><td>0</td><td class="out">1</td><td class="l">set</td></tr>'+
+    '<tr><td>1</td><td>1</td><td class="out">Q′</td><td class="l">toggle</td></tr>'+
+    '</tbody></table></div>'+
+    '<p>The SR latch has a <b>forbidden input combination</b> (S = R = 1) which drives both outputs to the same state and '+
+    'destroys the memory &nbsp;[1]. The JK feeds the outputs back into the input gating so that this combination instead '+
+    'produces a well-defined <b>toggle</b>, removing the invalid state entirely &nbsp;[1].</p>',
+  trap:'Part (b) is worth four marks and is usually answered in one sentence. Four marks means four statements — and the words '+
+    '<b>transparent</b>, <b>edge</b>, <b>samples</b> and <b>holds</b> are what the marker is looking for.'},
+
+ {t:'t5',n:'Task 4',m:10,title:'Four flip-flops in a row',
+  body:'<p>A 4-bit <b>SIPO</b> shift register is built from D flip-flops. Its outputs are Q₃, Q₂, Q₁ and Q₀, and the '+
+    'register starts at <span class="mono">0000</span>. The serial input receives the bits <b>1, 0, 1, 1</b> in that order, '+
+    'one per clock pulse.</p>'+
+    '<ul style="color:var(--ink2);margin:10px 0 0;padding-left:20px">'+
+    '<li><b>(a)</b> Draw the register, showing the D flip-flops, the serial input, the four parallel outputs and the clock. <span class="marks">[4]</span></li>'+
+    '<li><b>(b)</b> Complete a table showing the contents of the register after each of the four clock pulses. <span class="marks">[4]</span></li>'+
+    '<li><b>(c)</b> State one practical use of a SIPO register. <span class="marks">[2]</span></li></ul>',
+  ans:'<p><b>(a)</b> Four D flip-flops drawn in a row &nbsp;[1]; the Q output of each wired to the D input of the next &nbsp;[1]; '+
+    'the serial input into the first D and all four Q outputs brought out and labelled Q₃–Q₀ &nbsp;[1]; '+
+    'a <b>single shared clock line to all four</b> &nbsp;[1]. That shared clock line is a mark on its own and it is the one '+
+    'most often left off.</p>'+
+    '<p><b>(b)</b> [1 per correct row]</p>'+
+    '<div class="scroll"><table class="tt"><thead><tr><th>Pulse</th><th>Bit in</th><th>Q₃</th><th>Q₂</th><th>Q₁</th><th>Q₀</th></tr></thead><tbody>'+
+    '<tr><td class="mono">start</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>'+
+    '<tr><td class="mono">1</td><td>1</td><td class="out">1</td><td>0</td><td>0</td><td>0</td></tr>'+
+    '<tr><td class="mono">2</td><td>0</td><td class="out">0</td><td class="out">1</td><td>0</td><td>0</td></tr>'+
+    '<tr><td class="mono">3</td><td>1</td><td class="out">1</td><td class="out">0</td><td class="out">1</td><td>0</td></tr>'+
+    '<tr><td class="mono">4</td><td>1</td><td class="out">1</td><td class="out">1</td><td class="out">0</td><td class="out">1</td></tr>'+
+    '</tbody></table></div>'+
+    '<p style="font-size:.9rem;color:var(--ink2)">After four pulses the register holds <span class="mono">1101</span>. '+
+    'Note that the <b>first</b> bit in has travelled furthest and now sits in Q₀ — that is the point candidates most often get backwards.</p>'+
+    '<p><b>(c)</b> Converting <b>serial data to parallel</b> &nbsp;[1] — for example receiving data one bit at a time from a '+
+    'serial port, keyboard or SPI device and presenting the whole byte to the CPU at once &nbsp;[1].</p>',
+  trap:'In (b), candidates shift the wrong way or forget the start row. Draw the four boxes and physically move the digits across '+
+    'one column per pulse; do not try to do it mentally.'},
+
+ {t:'t7',n:'Task 5',m:12,title:'Representing the number',
+  body:'<ul style="color:var(--ink2);margin:0;padding-left:20px">'+
+    '<li><b>(a)</b> Write −45 as an 8-bit two’s complement number. Show your working. <span class="marks">[3]</span></li>'+
+    '<li><b>(b)</b> Convert your answer to (a) into hexadecimal. <span class="marks">[2]</span></li>'+
+    '<li><b>(c)</b> Represent <b>6.25</b> in IEEE 754 single-precision floating point. Show every step. <span class="marks">[5]</span></li>'+
+    '<li><b>(d)</b> Explain why the exponent is stored with a bias. <span class="marks">[2]</span></li></ul>',
+  ans:'<p><b>(a)</b> <span class="mono">+45 = 00101101</span> &nbsp;[1] → flip every bit: <span class="mono">11010010</span> &nbsp;[1] '+
+    '→ add 1: <span class="mono">11010011</span> &nbsp;[1]</p>'+
+    '<p><b>(b)</b> Group in fours: <span class="mono">1101 0011</span> &nbsp;[1] → <span class="mono">D3₁₆</span> &nbsp;[1]</p>'+
+    '<p><b>(c)</b> Five steps, one mark each:</p>'+
+    '<ol style="color:var(--ink2);margin:0 0 10px;padding-left:22px">'+
+    '<li><b>Sign:</b> positive, so the sign bit is <span class="mono">0</span></li>'+
+    '<li><b>Binarise:</b> 6.25 = <span class="mono">110.01</span> in binary</li>'+
+    '<li><b>Normalise:</b> <span class="mono">1.1001 × 2²</span></li>'+
+    '<li><b>Exponent:</b> 2 + 127 = 129 = <span class="mono">10000001</span></li>'+
+    '<li><b>Mantissa:</b> the bits after the point, padded to 23: <span class="mono">10010000000000000000000</span></li></ol>'+
+    '<p class="mono" style="font-size:.96rem;word-break:break-all">0 &nbsp;10000001&nbsp; 10010000000000000000000</p>'+
+    '<p style="font-size:.9rem;color:var(--ink2)">That is <span class="mono">40C80000</span> in hex, if a candidate wants to check it. '+
+    'The leading 1 of the normalised mantissa is <b>implied and not stored</b> — dropping it is worth a mark and keeping it loses one.</p>'+
+    '<p><b>(d)</b> The bias lets <b>negative exponents be stored without a separate sign bit</b> &nbsp;[1], and it means the '+
+    'encoded values stay in increasing order so two floats can be compared as if they were plain unsigned integers &nbsp;[1].</p>',
+  trap:'Part (c) is five marks for five named steps, so <b>label them</b> — Sign, Binarise, Normalise, Exponent, Mantissa. '+
+    'A candidate who writes only the final 32 bits, even correctly, is relying on the marker to award all five, and they will not.'},
+
+ {t:'t9',n:'Task 6',m:10,title:'The discount algorithm',
+  body:'<p>A shop calculates a discount from the total spend:</p>'+
+    '<ul style="color:var(--ink2);margin:8px 0;padding-left:20px">'+
+    '<li>$500 or more &rarr; 15% off</li><li>$200 up to but not including $500 &rarr; 10% off</li><li>Below $200 &rarr; no discount</li></ul>'+
+    '<ul style="color:var(--ink2);margin:10px 0 0;padding-left:20px">'+
+    '<li><b>(a)</b> Write an algorithm in pseudocode that reads the total spend and prints both the discount and the amount payable. <span class="marks">[5]</span></li>'+
+    '<li><b>(b)</b> Draw the corresponding flowchart. <span class="marks">[3]</span></li>'+
+    '<li><b>(c)</b> Complete a trace table for a spend of <b>650</b>. <span class="marks">[2]</span></li></ul>',
+  ans:'<p><b>(a)</b> [1 header, declarations and terminator · 1 reads the spend · 2 correct nested selection with correct '+
+    'boundaries · 1 both outputs]</p>CODE_A'+
+    '<p style="font-size:.9rem;color:var(--ink2)">Note <span class="mono">&gt;=</span> on both tests. Writing <span class="mono">&gt;</span> '+
+    'makes a spend of exactly 500 fall through to the 10% branch, which is the single most likely error in this question.</p>'+
+    '<p><b>(b)</b> [1 terminators and correct I/O shapes · 1 two diamonds correctly nested with labelled exits · 1 branches '+
+    'merging before the output]</p>CHART_B'+
+    '<p><b>(c)</b> [1 per correct row]</p>'+
+    '<div class="scroll"><table class="tt"><thead><tr><th>Line</th><th>spend</th><th>discount</th><th>payable</th><th>OUTPUT</th></tr></thead><tbody>'+
+    '<tr><td class="mono">READ</td><td class="out">650</td><td></td><td></td><td></td></tr>'+
+    '<tr><td class="mono">discount</td><td style="color:var(--ink3)">650</td><td class="out">97.5</td><td></td><td></td></tr>'+
+    '<tr><td class="mono">payable</td><td style="color:var(--ink3)">650</td><td style="color:var(--ink3)">97.5</td><td class="out">552.5</td><td></td></tr>'+
+    '<tr><td class="mono">WRITE</td><td style="color:var(--ink3)">650</td><td style="color:var(--ink3)">97.5</td><td style="color:var(--ink3)">552.5</td><td class="out">97.5 and 552.5</td></tr>'+
+    '</tbody></table></div>',
+  trap:'Part (a) asks for an algorithm and part (b) for a flowchart — that is <b>both</b> notations, and candidates routinely do one '+
+    'and leave the other. Eight of the ten marks are in (a) and (b) together, so budget the time before you start writing.'}
+];
+var P2CODE='START\nDECLARE spend, discount, payable : REAL\nREAD spend\nIF spend >= 500 THEN\n   discount <- spend * 0.15\nELSE\n   IF spend >= 200 THEN\n      discount <- spend * 0.10\n   ELSE\n      discount <- 0\n   ENDIF\nENDIF\npayable <- spend - discount\nWRITE "Discount:", discount\nWRITE "Payable:", payable\nSTOP';
+var P2NODES=[{t:'term',x:'START'},{t:'io',x:'READ spend'},
+ {t:'dec',x:'spend >= 500 ?',yes:[{t:'proc',x:'discount <- spend*0.15'}],
+  no:[{t:'dec',x:'spend >= 200 ?',yes:[{t:'proc',x:'discount <- spend*0.10'}],no:[{t:'proc',x:'discount <- 0'}]}]},
+ {t:'proc',x:'payable <- spend - discount'},{t:'io',x:'WRITE discount, payable'},{t:'term',x:'STOP'}];
+
+function initPaper2(){
+  $('#p2Body').innerHTML=P2.map(function(p,i){
+    return '<div class="panel">'+
+      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px">'+
+        '<h3 style="margin:0">'+p.n+' · '+esc(p.title)+'</h3>'+
+        '<span class="marks">['+p.m+' marks]</span>'+
+        '<span class="pill" style="font-family:\'JetBrains Mono\',monospace;font-size:.68rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink3)">'+esc(TMAP[p.t].tab)+'</span></div>'+
+      p.body+
+      '<div class="btnrow noprint"><button class="btn ghost" type="button" data-p2="'+i+'">Show the mark scheme</button></div>'+
+      '<div class="hide" id="p2a'+i+'"></div></div>';
+  }).join('')+
+  '<div class="note win"><b>Total: 60 marks.</b> If you attempt all six properly that is most of a Paper 2 in one sitting. '+
+  'Mark yourself strictly — award a mark only where you actually wrote the thing the scheme asks for, not where you '+
+  '&ldquo;knew it really&rdquo;. The gap between those two is the gap between your predicted grade and your real one.</div>';
+  $$('[data-p2]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=parseInt(b.getAttribute('data-p2'),10),box=$('#p2a'+i);
+      if(!box.classList.contains('hide')){box.classList.add('hide');b.textContent='Show the mark scheme';return;}
+      var html=P2[i].ans
+        .replace('CODE_A','<div class="code">'+codeHTML(P2CODE,-1,null)+'</div>')
+        .replace('CHART_B','<div class="fccanvas">'+fcSVG(P2NODES)+'</div>');
+      box.innerHTML='<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">'+
+        '<h4 style="font-size:.95rem;margin-bottom:8px">Mark scheme</h4>'+html+
+        '<div class="note warn" style="margin:14px 0 0"><b>Where the marks go.</b> '+P2[i].trap+'</div></div>';
+      box.classList.remove('hide');
+      b.textContent='Hide the mark scheme';
+    });
+  });
+}
+
+/* ==================================================================
+   EXAM DAY + BOOT
+   ================================================================== */
+var HABITS=[
+ ['The missing terminator','An algorithm with no STOP, or a flowchart with no START. It is one mark, it takes two seconds, and it is thrown away every single year.'],
+ ['A rectangle for READ','Input and output always get the parallelogram. This is the most frequently lost flowchart mark there is.'],
+ ['Unlabelled diamond exits','Two arrows leave a decision and both need YES and NO written on them. A marker will not guess which is which.'],
+ ['&gt; where you meant &gt;=','&ldquo;50 or more&rdquo; is <span class="mono">&gt;= 50</span>. One character, and it is the bug the boundary test data exists to find.'],
+ ['Skipped loop rows','A trace table missing iterations because you could see where it was heading. Write every pass. That shortcut is precisely what the question is testing for.'],
+ ['Answers with no working','Conversions, capacity calculations and IEEE 754 are marked on the <em>steps</em>. A correct final number with nothing above it scores a fraction.'],
+ ['Example given, property asked','&ldquo;State a difference&rdquo; wants a property (volatile versus non-volatile). Naming two devices is not a difference. Read which one is being asked for.'],
+ ['Unlabelled inputs and outputs','On a logic diagram or a register, label every line. Correct wiring with no labels still loses marks.'],
+ ['Two points for a [6] question','The mark allocation is the instruction. Six marks means six separate creditable statements, not one good paragraph.'],
+ ['Initialising the maximum to zero','<span class="mono">biggest &lt;- 0</span> breaks the moment the data is negative. Read the first value and make <em>that</em> the starting maximum.']
+];
+function initExamDay(){
+  $('#eHab').innerHTML=HABITS.map(function(h,i){
+    return '<div class="fact"><span class="d">'+(i+1)+'</span><span><b>'+h[0]+'</b> — '+h[1]+'</span></div>';
+  }).join('');
+}
+function initNav(){
+  if(!('IntersectionObserver' in window))return;
+  var links={},ids=[];
+  $$('nav.top a[href^="#"]').forEach(function(a){
+    var id=a.getAttribute('href').slice(1);links[id]=a;ids.push(id);});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var a=links[e.target.id];if(!a)return;
+      if(e.isIntersecting){
+        $$('nav.top a').forEach(function(x){if(!x.classList.contains('home')){x.style.color='';x.style.background='';}});
+        a.style.color='var(--hot)';a.style.background='var(--board)';
+      }});
+  },{rootMargin:'-62px 0px -72% 0px'});
+  ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+function boot(){
+  [initFeeler,initRevise,initPaper1,initPaper2,initExamDay,initNav].forEach(function(f){
+    try{f();}catch(e){if(window.console&&console.error)console.error(f.name,e);}
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+</body>
+</html>
